@@ -20,38 +20,59 @@ if not shutil.which("ffmpeg"):
 
 # Use the pre-generated ElevenLabs narration. Never silently fall back to Edge TTS.
 audio_path = EP / "narration.mp3"
-if not audio_path.exists():
-    url_file = EP / "narration_url.txt"
-    audio_url = os.environ.get("ELEVENLABS_AUDIO_URL", "").strip()
-    if not audio_url and url_file.exists():
-        audio_url = url_file.read_text(encoding="utf-8").strip()
+url_file = EP / "narration_url.txt"
+audio_url = os.environ.get("ELEVENLABS_AUDIO_URL", "").strip()
+if not audio_url and url_file.exists():
+    audio_url = url_file.read_text(encoding="utf-8").strip()
+
+def probe_audio(path):
+    """Return duration when ffprobe recognizes a complete audio file, else None."""
+    result = sp.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+         "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        text=True, capture_output=True
+    )
+    if result.returncode != 0:
+        return None
+    try:
+        value = float(result.stdout.strip())
+        return value if value > 0 else None
+    except (TypeError, ValueError):
+        return None
+
+duration = probe_audio(audio_path) if audio_path.exists() else None
+if duration is None:
+    if audio_path.exists():
+        print("Existing narration.mp3 is invalid or incomplete; replacing it.")
+        audio_path.unlink()
     if not audio_url:
         raise SystemExit(
-            "Missing ElevenLabs narration. Add narration.mp3 to this episode, "
-            "or provide ELEVENLABS_AUDIO_URL / episodes/<episode>/narration_url.txt."
+            "Missing valid ElevenLabs narration. Add a fresh download URL to "
+            "episodes/<episode>/narration_url.txt, or provide ELEVENLABS_AUDIO_URL."
         )
     print("Downloading the approved ElevenLabs narration...")
+    temp_audio = audio_path.with_suffix(".mp3.download")
+    temp_audio.unlink(missing_ok=True)
     try:
         request = urllib.request.Request(audio_url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(request, timeout=90) as response, audio_path.open("wb") as out:
+        with urllib.request.urlopen(request, timeout=90) as response, temp_audio.open("wb") as out:
             shutil.copyfileobj(response, out)
+        if temp_audio.stat().st_size < 10_000:
+            raise ValueError(f"download is only {temp_audio.stat().st_size} bytes")
+        duration = probe_audio(temp_audio)
+        if duration is None:
+            sample = temp_audio.read_bytes()[:160].decode("utf-8", errors="replace")
+            raise ValueError("download is not a readable audio file; response begins: " + repr(sample))
+        temp_audio.replace(audio_path)
     except Exception as exc:
+        temp_audio.unlink(missing_ok=True)
         audio_path.unlink(missing_ok=True)
         raise SystemExit(
-            "Could not download the ElevenLabs audio. The temporary download link may have expired. "
-            "Replace episodes/<episode>/narration_url.txt with a fresh ElevenLabs download URL. "
+            "ElevenLabs narration download failed validation. The signed link may have expired "
+            "or returned an error page. Replace narration_url.txt with a fresh audio download URL. "
             f"Details: {exc}"
         )
-    if audio_path.stat().st_size < 10_000:
-        audio_path.unlink(missing_ok=True)
-        raise SystemExit("Downloaded narration is unexpectedly small; check the ElevenLabs download link.")
 
-import json
-import subprocess as sp
-duration = float(sp.check_output(
-    ["ffprobe", "-v", "error", "-show_entries", "format=duration",
-     "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path)], text=True
-).strip())
 if duration < 60:
     raise SystemExit(f"STOP: narration is {duration:.1f}s. Minimum episode duration is 60 seconds.")
 
