@@ -1,14 +1,14 @@
 {
   "episode": "EP001",
   "title": "THE DAY JOHN WALKED AWAY",
-  "duration": 108,
+  "duration": 143.12,
   "fps": 24,
   "width": 1080,
   "height": 1920,
   "shots": [
     {
       "start": 0,
-      "end": 8,
+      "end": 11,
       "label": "THE SCHOOL PATH",
       "environment": "school",
       "characters": [
@@ -20,341 +20,131 @@
         [
           -5,
           0,
-          3
-        ],
-        [
-          1,
-          0,
-          -2
-        ],
-        [
-          2,
-          0,
-          -2.1
-        ]
-      ],
-      "rotations": [
-        0,
-        0,
-        3.14
-      ],
-      "camera": {
-        "from": [
-          8,
-          8,
-          16
-        ],
-        "to": [
-          0,
-          1,
-          0
-        ]
-      }
-    },
-    {
-      "start": 8,
-      "end": 16,
-      "label": "HE SAW EVERYTHING",
-      "environment": "school",
-      "characters": [
-        "john",
-        "jane",
-        "mike"
-      ],
-      "positions": [
-        [
-          -4,
-          0,
-          2
-        ],
-        [
-          0,
-          0,
-          -1
-        ],
-        [
-          0.75,
-          0,
-          -1
-        ]
-      ],
-      "rotations": [
-        0,
-        0,
-        3.14
-      ],
-      "camera": {
-        "from": [
-          2,
-          3,
           5
         ],
-        "to": [
+        [
           0,
-          1.8,
+          0,
           -1
+        ],
+        [
+          1.35,
+          0,
+          -1.2
         ]
+      ],
+      "rotations": [
+        0,
+        0,
+        3.14
+      ],
+      "actions": {
+        "john": "walk",
+        "jane": "kiss",
+        "mike": "kiss"
+      },
+      "camera": {
+        "from": [
+          8,
+          7,
+          19
+        ],
+        "to": [
+          -1,
+          1.6,
+          1
+        ],
+        "move": "push"
       }
     },
     {
-      "start": 16,
-      "end": 25,
-      "label": "NO MORE BEGGING",
+      "start": 11,
+      "end": 20,
+      "label": "JOHN SEES THE BETRAYAL",
       "environment": "school",
-      "characters": [
-        "john",
-        "jane",
-        "mike"
-      ],
-      "positions": [
-        [
-          -2,
-          0,
-          2
-        ],
-        [
-          1,
-          0,
-          -1
-        ],
-        [
-          3,
-          0,
-          -1
-        ]
-      ],
-      "rotations": [
-        0,
-        1.2,
-        0
-      ],
-      "camera": {
-        "from": [
-          -5,
-          3,
-          8
-        ],
-        "to": [
-          0,
-          1.4,
-          0
-        ]
-      }
-    },
-    {
-      "start": 25,
-      "end": 32,
-      "label": "HE WALKED RIGHT PAST",
-      "environment": "corridor",
-      "characters": [
-        "john",
-        "jane"
-      ],
-      "positions": [
-        [
-          -2,
-          0,
-          1
-        ],
-        [
-          2,
-          0,
-          -2
-        ]
-      ],
-      "rotations": [
-        0,
-        0
-      ],
-      "camera": {
-        "from": [
-          6,
-          4,
-          10
-        ],
-        "to": [
-          0,
-          1,
-          0
-        ]
-      }
-    },
-    {
-      "start": 32,
-      "end": 39,
-      "label": "NOT EVEN AT THE GYM",
-      "environment": "gym",
-      "characters": [
-        "john",
-        "jane"
-      ],
-      "positions": [
-        [
-          -2,
-          0,
-          1
-        ],
-        [
-          2,
-          0,
-          -2
-        ]
-      ],
-      "rotations": [
-        0,
-        0
-      ],
-      "camera": {
-        "from": [
-          6,
-          4,
-          10
-        ],
-        "to": [
-          0,
-          1,
-          0
-        ]
-      }
-    },
-    {
-      "start": 39,
-      "end": 46,
-      "label": "HE IGNORED HER AGAIN",
-      "environment": "store",
-      "characters": [
-        "john",
-        "jane"
-      ],
-      "positions": [
-        [
-          -2,
-          0,
-          1
-        ],
-        [
-          2,
-          0,
-          -2
-        ]
-      ],
-      "rotations": [
-        0,
-        0
-      ],
-      "camera": {
-        "from": [
-          6,
-          4,
-          10
-        ],
-        "to": [
-          0,
-          1,
-          0
-        ]
-      }
-    },
-    {
-      "start": 46,
-      "end": 55,
-      "label": "TIME TO LOCK IN",
-      "environment": "office",
       "characters": [
         "john"
       ],
       "positions": [
         [
-          0,
+          -1,
           0,
           2
         ]
       ],
+      "actions": {
+        "john": "shock"
+      },
       "camera": {
         "from": [
-          5,
+          2,
           4,
-          11
+          9
         ],
         "to": [
-          0,
-          1.5,
-          0
-        ]
+          -1,
+          2,
+          2
+        ],
+        "move": "push"
       }
     },
     {
-      "start": 55,
-      "end": 64,
-      "label": "SHE THOUGHT HE'D RETURN",
+      "start": 20,
+      "end": 30,
+      "label": "JANE TRIES TO EXPLAIN",
       "environment": "school",
       "characters": [
+        "john",
         "jane",
-        "friend"
+        "mike"
       ],
       "positions": [
+        [
+          -2.5,
+          0,
+          3
+        ],
         [
           0,
           0,
           1
         ],
         [
-          2,
+          5,
           0,
-          1
+          -2
         ]
       ],
       "rotations": [
         0,
+        3.14,
         0
       ],
+      "actions": {
+        "john": "reject",
+        "jane": "talk",
+        "mike": "idle"
+      },
       "camera": {
         "from": [
-          4,
-          4,
-          10
+          5,
+          5,
+          15
         ],
         "to": [
-          0,
-          1.5,
-          0
-        ]
+          0.5,
+          1.6,
+          1
+        ],
+        "move": "orbit"
       }
     },
     {
-      "start": 64,
-      "end": 73,
-      "label": "HER CARD WAS REMOVED",
-      "environment": "home",
-      "characters": [
-        "jane"
-      ],
-      "positions": [
-        [
-          0,
-          0,
-          1
-        ]
-      ],
-      "camera": {
-        "from": [
-          3,
-          4,
-          10
-        ],
-        "to": [
-          0,
-          1.5,
-          0
-        ]
-      },
-      "extra": "card"
-    },
-    {
-      "start": 73,
-      "end": 82,
-      "label": "MIKE WALKED AWAY",
-      "environment": "home",
+      "start": 30,
+      "end": 39,
+      "label": "SHE THINKS HE WILL RETURN",
+      "environment": "school",
       "characters": [
         "jane",
         "mike"
@@ -373,25 +163,234 @@
       ],
       "rotations": [
         0,
-        0
+        3.14
       ],
+      "actions": {
+        "jane": "talk",
+        "mike": "talk"
+      },
       "camera": {
         "from": [
-          5,
           4,
-          10
+          4,
+          12
+        ],
+        "to": [
+          0,
+          1.7,
+          0
+        ],
+        "move": "push"
+      }
+    },
+    {
+      "start": 39,
+      "end": 48,
+      "label": "THE HALLWAY",
+      "environment": "corridor",
+      "characters": [
+        "john",
+        "jane"
+      ],
+      "positions": [
+        [
+          -3,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          -2
+        ]
+      ],
+      "rotations": [
+        0,
+        3.14
+      ],
+      "actions": {
+        "john": "walk",
+        "jane": "talk"
+      },
+      "camera": {
+        "from": [
+          7,
+          5,
+          17
         ],
         "to": [
           0,
           1.5,
           0
-        ]
+        ],
+        "move": "pull"
       }
     },
     {
-      "start": 82,
-      "end": 91,
-      "label": "EVERY DOOR WAS CLOSED",
+      "start": 48,
+      "end": 56,
+      "label": "AT THE GYM",
+      "environment": "gym",
+      "characters": [
+        "john",
+        "jane"
+      ],
+      "positions": [
+        [
+          -3,
+          0,
+          2
+        ],
+        [
+          3,
+          0,
+          -1
+        ]
+      ],
+      "rotations": [
+        0,
+        3.14
+      ],
+      "actions": {
+        "john": "walk",
+        "jane": "talk"
+      },
+      "camera": {
+        "from": [
+          7,
+          6,
+          17
+        ],
+        "to": [
+          0,
+          1.5,
+          -1
+        ],
+        "move": "push"
+      }
+    },
+    {
+      "start": 56,
+      "end": 64,
+      "label": "OUTSIDE THE FOOD SHOP",
+      "environment": "store",
+      "characters": [
+        "john",
+        "jane"
+      ],
+      "positions": [
+        [
+          -3,
+          0,
+          3
+        ],
+        [
+          3,
+          0,
+          1
+        ]
+      ],
+      "rotations": [
+        0,
+        3.14
+      ],
+      "actions": {
+        "john": "walk",
+        "jane": "talk"
+      },
+      "camera": {
+        "from": [
+          7,
+          5,
+          17
+        ],
+        "to": [
+          0,
+          1.5,
+          -1
+        ],
+        "move": "orbit"
+      }
+    },
+    {
+      "start": 64,
+      "end": 74,
+      "label": "JOHN BUILDS HIS FUTURE",
+      "environment": "office",
+      "characters": [
+        "john"
+      ],
+      "positions": [
+        [
+          0,
+          0,
+          3
+        ]
+      ],
+      "actions": {
+        "john": "work"
+      },
+      "camera": {
+        "from": [
+          6,
+          5,
+          15
+        ],
+        "to": [
+          0,
+          1.8,
+          0
+        ],
+        "move": "push"
+      }
+    },
+    {
+      "start": 74,
+      "end": 83,
+      "label": "JANE LAUGHS WITH HER FRIENDS",
+      "environment": "school",
+      "characters": [
+        "jane",
+        "friend"
+      ],
+      "positions": [
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "rotations": [
+        0,
+        3.14
+      ],
+      "actions": {
+        "jane": "talk",
+        "friend": "talk"
+      },
+      "camera": {
+        "from": [
+          5,
+          5,
+          14
+        ],
+        "to": [
+          0,
+          1.6,
+          0
+        ],
+        "move": "push"
+      }
+    },
+    {
+      "start": 83,
+      "end": 92,
+      "label": "THE PAYMENT NOTIFICATION",
       "environment": "home",
       "characters": [
         "jane"
@@ -400,30 +399,35 @@
         [
           0,
           0,
-          1
+          3
         ]
       ],
+      "actions": {
+        "jane": "phone"
+      },
+      "extra": "card",
       "camera": {
         "from": [
           3,
           4,
-          10
+          11
         ],
         "to": [
           0,
-          1.5,
-          0
-        ]
+          1.7,
+          1
+        ],
+        "move": "push"
       }
     },
     {
-      "start": 91,
-      "end": 100,
-      "label": "WHO OPENED THE DOOR?",
+      "start": 92,
+      "end": 101,
+      "label": "MIKE CONFRONTS JANE",
       "environment": "home",
       "characters": [
         "jane",
-        "linda"
+        "mike"
       ],
       "positions": [
         [
@@ -432,40 +436,41 @@
           2
         ],
         [
-          1,
+          2,
           0,
-          -1
+          0
         ]
       ],
       "rotations": [
         0,
         3.14
       ],
+      "actions": {
+        "jane": "talk",
+        "mike": "argue"
+      },
       "camera": {
         "from": [
+          6,
           5,
-          4,
-          10
+          15
         ],
         "to": [
           0,
           1.5,
           0
-        ]
-      },
-      "tilts": [
-        1.5708,
-        0
-      ]
+        ],
+        "move": "orbit"
+      }
     },
     {
-      "start": 100,
-      "end": 108,
-      "label": "THE END OF HER OLD LIFE",
+      "start": 101,
+      "end": 109,
+      "label": "MIKE WALKS AWAY",
       "environment": "home",
       "characters": [
         "jane",
-        "linda"
+        "mike"
       ],
       "positions": [
         [
@@ -474,31 +479,182 @@
           2
         ],
         [
-          1,
+          2,
           0,
-          -1
+          0
         ]
       ],
       "rotations": [
         0,
         3.14
       ],
+      "actions": {
+        "jane": "shock",
+        "mike": "leave"
+      },
       "camera": {
         "from": [
-          2.5,
-          3,
-          7
+          6,
+          5,
+          15
         ],
         "to": [
           0,
           1.5,
           0
+        ],
+        "move": "pull"
+      }
+    },
+    {
+      "start": 109,
+      "end": 117,
+      "label": "EVERY ACCOUNT IS BLOCKED",
+      "environment": "home",
+      "characters": [
+        "jane"
+      ],
+      "positions": [
+        [
+          0,
+          0,
+          3
         ]
+      ],
+      "actions": {
+        "jane": "phone"
       },
-      "tilts": [
-        1.5708,
-        0
-      ]
+      "camera": {
+        "from": [
+          3,
+          4,
+          11
+        ],
+        "to": [
+          0,
+          1.7,
+          1
+        ],
+        "move": "push"
+      }
+    },
+    {
+      "start": 117,
+      "end": 126,
+      "label": "AT JOHN'S HOUSE",
+      "environment": "home",
+      "characters": [
+        "jane"
+      ],
+      "positions": [
+        [
+          1,
+          0,
+          4
+        ]
+      ],
+      "actions": {
+        "jane": "walk"
+      },
+      "camera": {
+        "from": [
+          9,
+          6,
+          18
+        ],
+        "to": [
+          4,
+          1.6,
+          -1
+        ],
+        "move": "push"
+      }
+    },
+    {
+      "start": 126,
+      "end": 134,
+      "label": "LINDA OPENS THE DOOR",
+      "environment": "home",
+      "characters": [
+        "jane",
+        "linda"
+      ],
+      "positions": [
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          7.5,
+          0,
+          -6.8
+        ]
+      ],
+      "rotations": [
+        0,
+        3.14
+      ],
+      "actions": {
+        "jane": "shock",
+        "linda": "idle"
+      },
+      "camera": {
+        "from": [
+          10,
+          5,
+          14
+        ],
+        "to": [
+          4,
+          1.7,
+          -2
+        ],
+        "move": "push"
+      }
+    },
+    {
+      "start": 134,
+      "end": 143.12,
+      "label": "JANE FAINTS",
+      "environment": "home",
+      "characters": [
+        "jane",
+        "linda"
+      ],
+      "positions": [
+        [
+          1,
+          0,
+          3
+        ],
+        [
+          7.5,
+          0,
+          -6.8
+        ]
+      ],
+      "rotations": [
+        0,
+        3.14
+      ],
+      "actions": {
+        "jane": "faint",
+        "linda": "shock"
+      },
+      "camera": {
+        "from": [
+          8,
+          4,
+          12
+        ],
+        "to": [
+          3,
+          1.1,
+          0
+        ],
+        "move": "pull"
+      }
     }
   ]
 }
