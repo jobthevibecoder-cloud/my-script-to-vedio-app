@@ -69,7 +69,7 @@ function buildHome(){
  cube(world,-3,2.8,-8.45,2.4,1.4,.15,0x725944);cube(world,-3,2.8,-8.32,2.1,1.1,.05,0x9cb4bd);
  cube(world,4,.1,0,14,.2,8,0xbca98f);cube(world,11,1,-2,.25,2,.25,0x755a42);cube(world,-3,1,-2,.25,2,.25,0x755a42);tree(-12,3);tree(14,4);
 }
-function buildEnvironment(name){world.clear();const f={school:buildSchool,corridor:buildCorridor,gym:buildGym,store:buildShop,shop:buildShop,office:buildOffice,home:buildHome};(f[name]||buildSchool)();}
+function buildEnvironment(name){world.traverse(o=>{if(o.geometry)o.geometry.dispose();});world.clear();const f={school:buildSchool,corridor:buildCorridor,gym:buildGym,store:buildShop,shop:buildShop,office:buildOffice,home:buildHome};(f[name]||buildSchool)();}
 
 const colors={john:0x356eaa,jane:0xd66e91,mike:0x454958,linda:0x6f9b70,friend:0xd4a34e};
 const skins={john:0x9b6548,jane:0x8b5a43,mike:0x9a684e,linda:0x9b684b,friend:0x93644b};
@@ -100,6 +100,7 @@ function actionPose(c,action,t,p){
 }
 function stageShot(s){
  buildEnvironment(s.environment||'school');characters.clear();
+ if(s.extra==='card'){cube(world,3.4,3.8,1.1,3.2,2.2,.18,0x1d2937);cube(world,3.4,4.35,1.0,2.55,.12,.08,0x9db5c4);cube(world,2.75,3.55,.98,.75,.48,.08,0x75a6b8);cube(world,4.15,3.55,.98,.45,.48,.08,0xc95b5b);cube(world,4.15,3.55,.91,.08,.58,.05,0xc95b5b);}
  (s.characters||[]).forEach((name,i)=>{const c=makeCharacter(name),pos=(s.positions||[])[i]||[0,0,0];c.home.set(pos[0],pos[1],pos[2]);c.root.position.copy(c.home);c.homeYaw=(s.rotations||[])[i]||0;c.root.rotation.y=c.homeYaw;world.add(c.root);characters.set(name,c);});
  document.querySelector('#title').textContent=s.label||'';
 }
