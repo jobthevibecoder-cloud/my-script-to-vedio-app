@@ -147,11 +147,15 @@ window.renderAt=(t,caption='')=>{
  const p=Math.max(0,Math.min(1,(t-s.start)/Math.max(.001,s.end-s.start)));
  for(const [name,c] of characters){
    const idx=(s.characters||[]).indexOf(name);
-   const partner=(s.characters||[]).find(n=>n!==name);
+   const action=(s.actions||{})[name]||'idle';
+   const partner=(s.characters||[]).find(n=>n!==name&&(
+     action==='kiss'?(s.actions||{})[n]==='kiss':
+     ['talk','argue','reject'].includes(action)?(s.actions||{})[n]!=='idle':true
+   ));
    const target=partner?characters.get(partner)?.home:null;
    const rawEnd=(s.endPositions||[])[idx];
    const end=rawEnd?new THREE.Vector3(rawEnd[0],rawEnd[1],rawEnd[2]):null;
-   actionPose(c,(s.actions||{})[name]||'idle',t,p,target,end);
+   actionPose(c,action,t,p,target,end);
  }
  const from=s.camera?.from||[7,5,12],to=s.camera?.to||[0,1.5,0],move=s.camera?.move||'push';
  let x=from[0],y=from[1],z=from[2];
