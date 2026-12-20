@@ -1,4 +1,4 @@
-import json, os, pathlib, subprocess, sys, time, socket, shutil, urllib.request
+import json, os, pathlib, subprocess, sys, time, socket, shutil, urllib.request, hashlib
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 episode_id = sys.argv[1] if len(sys.argv) > 1 else "ep001"
 EP = ROOT / "episodes" / episode_id
@@ -20,6 +20,9 @@ if not shutil.which("ffmpeg"):
 
 # Use the pre-generated ElevenLabs narration. Never silently fall back to Edge TTS.
 audio_path = EP / "narration.mp3"
+narration_path = EP / "narration.txt"
+meta_path = EP / "narration.meta.json"
+source_hash = hashlib.sha256(narration_path.read_bytes()).hexdigest()
 url_file = EP / "narration_url.txt"
 audio_url = os.environ.get("ELEVENLABS_AUDIO_URL", "").strip()
 if not audio_url and url_file.exists():
@@ -41,6 +44,15 @@ def probe_audio(path):
         return None
 
 duration = probe_audio(audio_path) if audio_path.exists() else None
+if duration is not None:
+    try:
+        meta = json.loads(meta_path.read_text(encoding="utf-8"))
+        if meta.get("narration_sha256") != source_hash:
+            print("Narration text changed; refreshing the audio to match it exactly.")
+            duration = None
+    except Exception:
+        print("Narration has no matching source record; refreshing it from the approved text.")
+        duration = None
 if duration is None:
     if audio_path.exists():
         print("Existing narration.mp3 is invalid or incomplete; replacing it.")
@@ -64,6 +76,7 @@ if duration is None:
             sample = temp_audio.read_bytes()[:160].decode("utf-8", errors="replace")
             raise ValueError("download is not a readable audio file; response begins: " + repr(sample))
         temp_audio.replace(audio_path)
+        meta_path.write_text(json.dumps({"narration_sha256": source_hash, "duration": round(duration, 3)}, indent=2), encoding="utf-8")
     except Exception as exc:
         temp_audio.unlink(missing_ok=True)
         audio_path.unlink(missing_ok=True)
@@ -90,8 +103,8 @@ if abs(duration - old_duration) > 0.05:
 
 # Use exact word-boundary data if supplied; otherwise create approximate word captions.
 words_file = EP / "words.json"
-if not words_file.exists():
-    tokens = (EP / "narration.txt").read_text(encoding="utf-8").split()
+if True:
+    tokens = narration_path.read_text(encoding="utf-8").split()
     weights = [max(1, len(token.strip(".,!?;:\\\"'()"))) for token in tokens]
     total_weight = sum(weights) or 1
     cursor = 0.0
@@ -123,6 +136,6 @@ finally:
     server.terminate()
     try:
         server.wait(timeout=10)
-    except sp.TimeoutExpired:
+    except subprocess.TimeoutExpired:
         server.kill()
 print(f"Render complete. Next run the notebook's packaging cell for {EP/'episode.mp4'}.")
