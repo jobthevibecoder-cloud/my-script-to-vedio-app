@@ -41,7 +41,8 @@ EP001 V2 visual rebuild and render validation.
 - Repository files and prior implementation inspected.
 - Source changes committed to GitHub, including director storyboard, updated character actions/props, exact narration URL, smoke test and CI workflow.
 - ElevenLabs generation: COMPLETE; prompt is exactly the story narration, duration 109.6s.
-- Browser smoke test: IMPLEMENTED but NOT YET EXECUTED.
+- Browser smoke test: IMPLEMENTED and integrated into the Kaggle runner; NOT YET EXECUTED.
+- GitHub Actions workflow is enabled, but no run has been reported for connector-authored commits yet.
 - Production build/Python compile: NOT YET VERIFIED.
 - Full V2 render: NOT YET VERIFIED.
 - Final MP4: NOT YET GENERATED.
