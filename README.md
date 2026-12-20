@@ -1,6 +1,6 @@
 # Three Story Studio
 
-Reusable Three.js low-poly / Roblox-inspired storytelling renderer. Narration carries the story while reusable environments, simple block characters, camera cuts and word-by-word captions illustrate it. No skeletal rigging is required.
+A reusable Three.js low-poly / Roblox-inspired storytelling renderer. Narration carries the story while one permanent 3D campus-and-street set, simple block characters, camera cuts and word-by-word captions illustrate it. The buildings and scenery remain fixed; character placement and camera framing change from shot to shot. No skeletal rigging is required.
 
 ## Kaggle
 Open `kaggle_render.ipynb` and run top-to-bottom. Its first code cell clones this public repository into `/kaggle/working/three-story-studio`. It installs dependencies, creates free Edge TTS narration with word timings, renders Three.js frames and encodes a 1080x1920 H.264 MP4.
