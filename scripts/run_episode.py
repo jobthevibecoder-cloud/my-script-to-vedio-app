@@ -118,6 +118,8 @@ if True:
     print(f"Created approximate word captions: {len(aligned)} words")
 
 print(f"ElevenLabs narration ready: {duration:.1f}s")
+print("Running browser smoke tests on representative scene frames...")
+run(["node", "scripts/smoke_render.mjs"])
 server = subprocess.Popen(["npm", "run", "dev", "--", "--host", "127.0.0.1"], cwd=ROOT,
                           stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
 try:
