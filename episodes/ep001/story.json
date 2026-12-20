@@ -377,7 +377,10 @@
           0
         ],
         "move": "push"
-      }
+      },
+      "rotations": [
+        3.14
+      ]
     },
     {
       "start": 74,
@@ -674,9 +677,9 @@
       ],
       "positions": [
         [
-          1,
+          6.2,
           0,
-          3
+          -5.7
         ],
         [
           7.5,
@@ -690,7 +693,7 @@
       ],
       "actions": {
         "jane": "faint",
-        "linda": "shock"
+        "linda": "help"
       },
       "camera": {
         "from": [
