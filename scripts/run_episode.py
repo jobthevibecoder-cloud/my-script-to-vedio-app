@@ -1,4 +1,4 @@
-import os, pathlib, subprocess, sys, time, socket, shutil, urllib.request
+import json, os, pathlib, subprocess, sys, time, socket, shutil, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 episode_id = sys.argv[1] if len(sys.argv) > 1 else "ep001"
 EP = ROOT / "episodes" / episode_id
