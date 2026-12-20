@@ -31,13 +31,20 @@ EP001 V2 visual rebuild and render validation.
 - Captions are derived exclusively from `narration.txt`.
 - Audio must pass FFprobe validation and match the SHA-256 of the narration text through `narration.meta.json`.
 
+## Final environment and blocking pass
+- Reviewed the user's latest MP4 (1080×1920, 24 fps, 109.58 seconds) using representative frames. Identified under-detailed gym, house and indoor relationship scenes; first kiss did not read clearly enough; repeated wide framing and visible shot labels weakened the cinematic result.
+- Rebuilt the gym as an enclosed training studio with windows, mirrors, wall panels, timber floor lanes, dumbbell rack, squat rack/barbell, benches, treadmills, wall clock and ceiling lights.
+- Rebuilt the house exterior with a pitched roof, framed windows, porch columns, door, steps, yard path, fence, garden beds, shrubs, trees and path lights.
+- Added a separate furnished living-room environment for the payment notification, Mike confrontation/departure and blocked-account scenes; those shots no longer reuse the exterior house set.
+- Tightened the kiss blocking by bringing Jane and Mike closer and adding head lean; widened the gym and house establishing camera views; removed the non-spoken shot-title overlay.
+
 ## Remaining work
 1. Run the new browser smoke test and production build on a network-enabled runner; the current working container cannot resolve GitHub, and GitHub Actions has not yet reported a run.
 2. Run all three Kaggle notebook cells to download and validate the signed audio, render every frame, and package the MP4.
 3. Inspect the resulting MP4 at multiple timestamps and correct any visual defects found.
 
 ## Verification status
-- Video baseline inspected.
+- Latest user-provided MP4 baseline inspected (109.58 seconds, 1080×1920, 24 fps); the new environment pass is source-committed but not yet rendered.
 - Repository files and prior implementation inspected.
 - Source changes committed to GitHub, including director storyboard, updated character actions/props, exact narration URL, smoke test and CI workflow.
 - ElevenLabs generation: COMPLETE; prompt is exactly the story narration, duration 109.6s.
