@@ -1,4 +1,4 @@
-import os, pathlib, subprocess, sys, time, socket
+import os, pathlib, subprocess, sys, time, socket, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 episode_id = sys.argv[1] if len(sys.argv) > 1 else "ep001"
 EP = ROOT / "episodes" / episode_id
@@ -13,7 +13,10 @@ def run(cmd):
 # Install the lightweight runtime in the Kaggle session.
 run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements.txt"])
 run(["npm", "install", "--no-audit", "--no-fund"])
-run(["npx", "playwright", "install", "chromium"])
+run(["npx", "playwright", "install", "--with-deps", "chromium"])
+if not shutil.which("ffmpeg"):
+    run(["apt-get", "update", "-qq"])
+    run(["apt-get", "install", "-y", "-qq", "ffmpeg"])
 
 # Generate narration and word-boundary captions if this episode has no audio yet.
 if not (EP / "narration.mp3").exists():
