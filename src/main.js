@@ -1,5 +1,12 @@
 import * as THREE from 'three';
-import story from '../episodes/ep001/story.json';
+
+const params = new URLSearchParams(window.location.search);
+const episodeId = params.get('episode') || 'ep001';
+const story = await fetch(`/episodes/${episodeId}/story.json`).then(r => {
+  if (!r.ok) throw new Error(`Could not load episode ${episodeId}: HTTP ${r.status}`);
+  return r.json();
+});
+
 const canvas=document.querySelector('#stage'),renderer=new THREE.WebGLRenderer({canvas,antialias:true,preserveDrawingBuffer:true});
 renderer.setPixelRatio(1);renderer.setSize(540,960,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
 const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x10182b,28,75);const camera=new THREE.PerspectiveCamera(37,540/960,.1,150);
