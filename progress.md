@@ -54,3 +54,11 @@ EP001 V2 visual rebuild and render validation.
 - Full V2 render: NOT YET VERIFIED.
 - Final MP4: NOT YET GENERATED.
 - No claim of completion until the output video is inspected.
+
+
+## 2026-12-20 — Final visual polish pass
+- Reviewed the user-uploaded MP4 (1080×1920, 24 fps, 109.6s). Key issues: sparse-looking gym/house in the actual camera composition, opening kiss too small to read, and house shots framed too narrowly around the doorway.
+- Expanded gym set dressing: dumbbell rack with individual plates, adjustable benches, squat/power cage, barbell plates, two treadmills, locker bank, water station, broad mirrors, windows, ceiling beams and overhead lights.
+- Expanded home exterior: chimney, window flower boxes, glass side light, porch canopy and bench, wall lights, mailbox, gate, stone path, street edge, garden beds, flowering shrubs and additional trees.
+- Added per-shot camera FOV support; widened the gym and house establishing shots and retuned door/collapse framing. Tightened the Jane/Mike kiss blocking in the opening shots.
+- Source changes are being committed; new render is still required. The uploaded MP4 is the baseline and is not the final polished output.
