@@ -1,0 +1,419 @@
+{
+  "episode": "EP001",
+  "title": "THE DAY JOHN WALKED AWAY",
+  "duration": 108,
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "start": 0,
+      "end": 9,
+      "label": "THE SCHOOL PATH",
+      "environment": "school",
+      "characters": [
+        "john",
+        "jane",
+        "mike"
+      ],
+      "positions": [
+        [
+          -4,
+          0,
+          3
+        ],
+        [
+          2,
+          0,
+          -2
+        ],
+        [
+          3.3,
+          0,
+          -2.1
+        ]
+      ],
+      "camera": {
+        "from": [
+          8,
+          8,
+          16
+        ],
+        "to": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "start": 9,
+      "end": 18,
+      "label": "HE SAW EVERYTHING",
+      "environment": "school",
+      "characters": [
+        "john",
+        "jane",
+        "mike"
+      ],
+      "positions": [
+        [
+          -3,
+          0,
+          1
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          2,
+          0,
+          -1.1
+        ]
+      ],
+      "camera": {
+        "from": [
+          3,
+          4,
+          8
+        ],
+        "to": [
+          0,
+          1.5,
+          -1
+        ]
+      }
+    },
+    {
+      "start": 18,
+      "end": 27,
+      "label": "NO MORE BEGGING",
+      "environment": "school",
+      "characters": [
+        "john",
+        "jane",
+        "mike"
+      ],
+      "positions": [
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          -1
+        ],
+        [
+          3,
+          0,
+          -1
+        ]
+      ],
+      "camera": {
+        "from": [
+          -5,
+          3,
+          8
+        ],
+        "to": [
+          0,
+          1.4,
+          0
+        ]
+      }
+    },
+    {
+      "start": 27,
+      "end": 36,
+      "label": "HE WALKED RIGHT PAST",
+      "environment": "corridor",
+      "characters": [
+        "john",
+        "jane"
+      ],
+      "positions": [
+        [
+          -2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          -2
+        ]
+      ],
+      "camera": {
+        "from": [
+          6,
+          4,
+          10
+        ],
+        "to": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "start": 36,
+      "end": 45,
+      "label": "TIME TO LOCK IN",
+      "environment": "gym",
+      "characters": [
+        "john"
+      ],
+      "positions": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "camera": {
+        "from": [
+          4,
+          5,
+          11
+        ],
+        "to": [
+          0,
+          1.2,
+          0
+        ]
+      }
+    },
+    {
+      "start": 45,
+      "end": 54,
+      "label": "A NEW ROUTINE",
+      "environment": "office",
+      "characters": [
+        "john"
+      ],
+      "positions": [
+        [
+          0,
+          0,
+          2
+        ]
+      ],
+      "camera": {
+        "from": [
+          5,
+          4,
+          11
+        ],
+        "to": [
+          0,
+          1.5,
+          0
+        ]
+      }
+    },
+    {
+      "start": 54,
+      "end": 63,
+      "label": "SHE THOUGHT HE'D RETURN",
+      "environment": "school",
+      "characters": [
+        "jane",
+        "friend"
+      ],
+      "positions": [
+        [
+          0,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          1
+        ]
+      ],
+      "camera": {
+        "from": [
+          4,
+          4,
+          10
+        ],
+        "to": [
+          0,
+          1.5,
+          0
+        ]
+      }
+    },
+    {
+      "start": 63,
+      "end": 72,
+      "label": "PAYMENT CANCELLED",
+      "environment": "home",
+      "characters": [
+        "jane"
+      ],
+      "positions": [
+        [
+          0,
+          0,
+          1
+        ]
+      ],
+      "camera": {
+        "from": [
+          3,
+          4,
+          10
+        ],
+        "to": [
+          0,
+          1.5,
+          0
+        ]
+      },
+      "extra": "card"
+    },
+    {
+      "start": 72,
+      "end": 81,
+      "label": "MIKE WALKED AWAY",
+      "environment": "home",
+      "characters": [
+        "jane",
+        "mike"
+      ],
+      "positions": [
+        [
+          -1,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          -1
+        ]
+      ],
+      "camera": {
+        "from": [
+          5,
+          4,
+          10
+        ],
+        "to": [
+          0,
+          1.5,
+          0
+        ]
+      }
+    },
+    {
+      "start": 81,
+      "end": 90,
+      "label": "EVERY DOOR WAS CLOSED",
+      "environment": "school",
+      "characters": [
+        "jane",
+        "john"
+      ],
+      "positions": [
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          2,
+          0,
+          -2
+        ]
+      ],
+      "camera": {
+        "from": [
+          5,
+          4,
+          10
+        ],
+        "to": [
+          0,
+          1.5,
+          0
+        ]
+      }
+    },
+    {
+      "start": 90,
+      "end": 99,
+      "label": "WHO OPENED THE DOOR?",
+      "environment": "home",
+      "characters": [
+        "jane",
+        "linda"
+      ],
+      "positions": [
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "camera": {
+        "from": [
+          5,
+          4,
+          10
+        ],
+        "to": [
+          0,
+          1.5,
+          0
+        ]
+      }
+    },
+    {
+      "start": 99,
+      "end": 108,
+      "label": "THE END OF HER OLD LIFE",
+      "environment": "home",
+      "characters": [
+        "jane",
+        "linda"
+      ],
+      "positions": [
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          1,
+          0,
+          -1
+        ]
+      ],
+      "camera": {
+        "from": [
+          2.5,
+          3,
+          7
+        ],
+        "to": [
+          0,
+          1.5,
+          0
+        ]
+      }
+    }
+  ]
+}
