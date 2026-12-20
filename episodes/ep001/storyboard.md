@@ -43,3 +43,9 @@ The narration source remains `narration.txt` and contains story dialogue only.
 - Character movement is real transform interpolation, not only idle bobbing.
 - Environment changes are obvious and each location has identifiable props.
 - Final MP4 must be reviewed at representative timestamps before calling V2 complete.
+
+
+## Final environment and camera polish
+- Gym now includes full-height mirror panels, high windows, dumbbell rack with individual weights, adjustable benches, a power cage/barbell, treadmills, lockers, a water station, ceiling beams and light panels. The gym shot uses a wider field of view so the room reads around John rather than as a blank wall.
+- The house exterior now includes a street edge, gated low fence, clear stepping-stone path, chimney, window flower boxes, porch canopy, glass side light, bench, wall lights, mailbox, garden beds, flowers and mature trees. The approach shot centres the property; the door reveal and collapse shots use separate tighter framings.
+- The opening blocking brings Jane and Mike closer together and widens the betrayal composition so the kiss is easier to read.
