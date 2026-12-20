@@ -8,7 +8,7 @@
   "shots": [
     {
       "start": 0,
-      "end": 9,
+      "end": 8,
       "label": "THE SCHOOL PATH",
       "environment": "school",
       "characters": [
@@ -18,20 +18,25 @@
       ],
       "positions": [
         [
-          -4,
+          -5,
           0,
           3
         ],
         [
-          2,
+          1,
           0,
           -2
         ],
         [
-          3.3,
+          2,
           0,
           -2.1
         ]
+      ],
+      "rotations": [
+        0,
+        0,
+        3.14
       ],
       "camera": {
         "from": [
@@ -47,8 +52,8 @@
       }
     },
     {
-      "start": 9,
-      "end": 18,
+      "start": 8,
+      "end": 16,
       "label": "HE SAW EVERYTHING",
       "environment": "school",
       "characters": [
@@ -58,37 +63,42 @@
       ],
       "positions": [
         [
-          -3,
+          -4,
           0,
-          1
+          2
         ],
         [
-          1,
+          0,
           0,
           -1
         ],
         [
-          2,
+          0.75,
           0,
-          -1.1
+          -1
         ]
+      ],
+      "rotations": [
+        0,
+        0,
+        3.14
       ],
       "camera": {
         "from": [
+          2,
           3,
-          4,
-          8
+          5
         ],
         "to": [
           0,
-          1.5,
+          1.8,
           -1
         ]
       }
     },
     {
-      "start": 18,
-      "end": 27,
+      "start": 16,
+      "end": 25,
       "label": "NO MORE BEGGING",
       "environment": "school",
       "characters": [
@@ -113,6 +123,11 @@
           -1
         ]
       ],
+      "rotations": [
+        0,
+        1.2,
+        0
+      ],
       "camera": {
         "from": [
           -5,
@@ -127,8 +142,8 @@
       }
     },
     {
-      "start": 27,
-      "end": 36,
+      "start": 25,
+      "end": 32,
       "label": "HE WALKED RIGHT PAST",
       "environment": "corridor",
       "characters": [
@@ -147,6 +162,10 @@
           -2
         ]
       ],
+      "rotations": [
+        0,
+        0
+      ],
       "camera": {
         "from": [
           6,
@@ -161,37 +180,85 @@
       }
     },
     {
-      "start": 36,
-      "end": 45,
-      "label": "TIME TO LOCK IN",
+      "start": 32,
+      "end": 39,
+      "label": "NOT EVEN AT THE GYM",
       "environment": "gym",
       "characters": [
-        "john"
+        "john",
+        "jane"
       ],
       "positions": [
         [
-          0,
+          -2,
           0,
           1
+        ],
+        [
+          2,
+          0,
+          -2
         ]
+      ],
+      "rotations": [
+        0,
+        0
       ],
       "camera": {
         "from": [
+          6,
           4,
-          5,
-          11
+          10
         ],
         "to": [
           0,
-          1.2,
+          1,
           0
         ]
       }
     },
     {
-      "start": 45,
-      "end": 54,
-      "label": "A NEW ROUTINE",
+      "start": 39,
+      "end": 46,
+      "label": "HE IGNORED HER AGAIN",
+      "environment": "store",
+      "characters": [
+        "john",
+        "jane"
+      ],
+      "positions": [
+        [
+          -2,
+          0,
+          1
+        ],
+        [
+          2,
+          0,
+          -2
+        ]
+      ],
+      "rotations": [
+        0,
+        0
+      ],
+      "camera": {
+        "from": [
+          6,
+          4,
+          10
+        ],
+        "to": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    {
+      "start": 46,
+      "end": 55,
+      "label": "TIME TO LOCK IN",
       "environment": "office",
       "characters": [
         "john"
@@ -217,8 +284,8 @@
       }
     },
     {
-      "start": 54,
-      "end": 63,
+      "start": 55,
+      "end": 64,
       "label": "SHE THOUGHT HE'D RETURN",
       "environment": "school",
       "characters": [
@@ -237,6 +304,10 @@
           1
         ]
       ],
+      "rotations": [
+        0,
+        0
+      ],
       "camera": {
         "from": [
           4,
@@ -251,9 +322,9 @@
       }
     },
     {
-      "start": 63,
-      "end": 72,
-      "label": "PAYMENT CANCELLED",
+      "start": 64,
+      "end": 73,
+      "label": "HER CARD WAS REMOVED",
       "environment": "home",
       "characters": [
         "jane"
@@ -280,8 +351,8 @@
       "extra": "card"
     },
     {
-      "start": 72,
-      "end": 81,
+      "start": 73,
+      "end": 82,
       "label": "MIKE WALKED AWAY",
       "environment": "home",
       "characters": [
@@ -300,6 +371,10 @@
           -1
         ]
       ],
+      "rotations": [
+        0,
+        0
+      ],
       "camera": {
         "from": [
           5,
@@ -314,29 +389,23 @@
       }
     },
     {
-      "start": 81,
-      "end": 90,
+      "start": 82,
+      "end": 91,
       "label": "EVERY DOOR WAS CLOSED",
-      "environment": "school",
+      "environment": "home",
       "characters": [
-        "jane",
-        "john"
+        "jane"
       ],
       "positions": [
         [
-          -2,
           0,
-          2
-        ],
-        [
-          2,
           0,
-          -2
+          1
         ]
       ],
       "camera": {
         "from": [
-          5,
+          3,
           4,
           10
         ],
@@ -348,8 +417,8 @@
       }
     },
     {
-      "start": 90,
-      "end": 99,
+      "start": 91,
+      "end": 100,
       "label": "WHO OPENED THE DOOR?",
       "environment": "home",
       "characters": [
@@ -368,6 +437,10 @@
           -1
         ]
       ],
+      "rotations": [
+        0,
+        3.14
+      ],
       "camera": {
         "from": [
           5,
@@ -382,7 +455,7 @@
       }
     },
     {
-      "start": 99,
+      "start": 100,
       "end": 108,
       "label": "THE END OF HER OLD LIFE",
       "environment": "home",
@@ -401,6 +474,10 @@
           0,
           -1
         ]
+      ],
+      "rotations": [
+        0,
+        3.14
       ],
       "camera": {
         "from": [
