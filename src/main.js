@@ -41,14 +41,16 @@ function buildCorridor(){
  for(let x=-8;x<=8;x+=8)cube(world,x,7.85,0,2.2,.12,1.1,0xffedc5);
 }
 function buildGym(){
- setBackground(0x8b9db0);ground(0xb68b58);cube(world,0,5,-8,27,10,.5,0x8795a4);
- for(let x=-10;x<=10;x+=5)cube(world,x,3,-7.68,3.2,4,.16,0x657c91);
- const line=mat(0xf0e2c5);const mark=new THREE.Mesh(new THREE.PlaneGeometry(20,.09),line);mark.rotation.x=-Math.PI/2;mark.position.set(0,.01,0);world.add(mark);
- const center=new THREE.Mesh(new THREE.RingGeometry(2.1,2.2,48),line);center.rotation.x=-Math.PI/2;center.position.y=.02;world.add(center);
- cube(world,0,4,-6.7,.2,3,.2,0xe6e0d3);cube(world,0,5.4,-6.7,2.3,.18,.2,0xe6e0d3);
- for(let x=-9;x<=9;x+=6){cube(world,x,.45,6,.22,.9,.22,0x5b5046);cube(world,x,.9,6,.9,.12,.9,0x9b7959);}
- const hoop=new THREE.Mesh(new THREE.TorusGeometry(.48,.07,8,24),mat(0xd56d39));hoop.position.set(0,4.7,-6.25);world.add(hoop);
- for(let x=-9;x<=9;x+=6)cube(world,x,.7,5,3,.18,1.4,0x76533b);
+ setBackground(0x8297a8);ground(0x555d64);
+ cube(world,0,5,-9,30,10,.55,0x667985);cube(world,-15,5,0,.55,10,18,0x687b87);cube(world,15,5,0,.55,10,18,0x687b87);cube(world,0,10,0,30,.35,18,0x46535d);
+ for(let x=-11;x<=11;x+=5){cube(world,x,7.4,-8.65,3.6,2.4,.12,0x9fc3cf);cube(world,x,7.4,-8.53,.09,2.5,.08,0xe2dfd2);cube(world,x,3.5,-8.62,3.5,4.6,.12,0x283b47);cube(world,x,3.5,-8.53,3.25,4.35,.05,0x7898a5);}
+ for(let x=-13;x<=13;x+=2.2)cube(world,x,.005,0,2.05,.025,17,0x765f4d);for(let x of [-7,7])cube(world,x,.035,0,.055,.02,15,0xe3d5b9);
+ cube(world,-10,1.1,-2,3.8,.22,1,0x333b42);cube(world,-10,.55,-2,3.8,.16,.85,0x4a555c);
+ for(let i=0;i<5;i++){const x=-11.4+i*.7;cube(world,x,1.55,-2,.18,.8,.18,0x343a40);cube(world,x-.23,1.55,-2,.28,.48,.48,0x242b32);cube(world,x+.23,1.55,-2,.28,.48,.48,0x242b32);}
+ cube(world,7,.72,-1,3.5,.28,1.2,0x34404a);cube(world,7,.95,-1,3.1,.18,1,0x8b5b43);
+ for(let x of [5.2,8.8])cube(world,x,2.7,-4,.22,5,.22,0x343e48);cube(world,7,4.8,-4,3.5,.12,.12,0xadb7bb);for(let x of [5.35,8.65])cube(world,x,4.8,-4,.45,.85,.85,0x303941);
+ for(let x of [-5,0,5]){cube(world,x,.8,-6,1.8,.18,3,0x303b43);cube(world,x,1.9,-7.2,.12,2,.12,0x3b454c);cube(world,x,2.9,-7.2,1.2,.8,.12,0x202a31);}
+ cube(world,12,6,-8.3,1.1,1.1,.16,0xe8e0d2);cube(world,12,6,-8.18,.8,.8,.05,0x263746);for(let x=-9;x<=9;x+=6)cube(world,x,9.75,-1,3,.08,1.1,0xf5e5c2);
 }
 function buildShop(){
  setBackground(0x9bb3c4);ground(0x877966);cube(world,0,3,-7,24,6,.5,0xe7d7bd);cube(world,0,6,-7,24,.35,.7,0x4f6b63);
@@ -65,13 +67,22 @@ function buildOffice(){
  for(let x=-8;x<=8;x+=4)cube(world,x,8,-1,.4,.12,2,0xf0dfb8);
 }
 function buildHome(){
- setBackground(0x8e9cac);ground(0x897966);cube(world,0,5,-9,24,10,.7,0xd5c3a8);cube(world,-10,5,-5,.7,10,8,0xd5c3a8);cube(world,10,5,-5,.7,10,8,0xd5c3a8);cube(world,0,10,-9,25,.6,9,0x4b3c37);
- cube(world,6,3.4,-8.35,.28,6.8,.35,0x684a37);cube(world,9,3.4,-8.35,.28,6.8,.35,0x684a37);cube(world,7.5,6.8,-8.35,3.3,.28,.35,0x684a37);cube(world,7.5,3.3,-8.52,2.6,6.1,.12,0x5a4033);cube(world,8.4,3.2,-8.35,.12,.35,.15,0xd9b86d);
- cube(world,-2,1.15,-5,6,1.5,2.2,0x6c796f);cube(world,-2,2,-5,6,.35,2.25,0x9a7861);cube(world,-5,1.8,-5,1,2,.5,0x6c796f);cube(world,2,1.8,-5,1,2,.5,0x6c796f);
- cube(world,-3,2.8,-8.45,2.4,1.4,.15,0x725944);cube(world,-3,2.8,-8.32,2.1,1.1,.05,0x9cb4bd);
- cube(world,7.5,.18,-4.8,7,.36,5.2,0x9b8064);cube(world,7.5,.32,-2.4,4.8,.64,1.2,0x80664f);cube(world,7.5,.12,-1.2,5.8,.24,1.2,0xb59a7c);
- cube(world,4.8,1,-7.8,.18,2,.18,0x755a42);cube(world,10.2,1,-7.8,.18,2,.18,0x755a42);cube(world,7.5,7.4,-8.25,4,.16,.3,0xf0d6a0);
- cube(world,4,.1,0,14,.2,8,0xbca98f);cube(world,11,1,-2,.25,2,.25,0x755a42);cube(world,-3,1,-2,.25,2,.25,0x755a42);tree(-12,3);tree(14,4);
+ setBackground(0x8b9aaa);ground(0x718064);cube(world,0,.15,1,42,.3,34,0x879078);
+ for(let x=-18;x<=18;x+=3){cube(world,x,1.15,12,.18,2.3,.18,0x795b43);cube(world,x,2.25,12,.18,.16,.18,0xc2a77d);}cube(world,0,1.85,12,39,.18,.18,0xc2a77d);
+ cube(world,0,4.8,-8,24,9.6,.8,0xd7c5aa);cube(world,-11.6,4.8,-3,.8,9.6,10,0xc9b89f);cube(world,11.6,4.8,-3,.8,9.6,10,0xc9b89f);
+ const a=cube(world,-6.1,10,-7.7,13,.42,11,0x59433a);a.rotation.z=-.42;const b=cube(world,6.1,10,-7.7,13,.42,11,0x59433a);b.rotation.z=.42;cube(world,0,10.9,-7.7,.35,.4,12,0x493a34);
+ for(const x of [-8,-2]){cube(world,x,4.9,-8.48,3.2,3.1,.18,0x6a4b38);cube(world,x,4.9,-8.36,2.8,2.7,.08,0x9fc1c9);cube(world,x,4.9,-8.29,.12,2.7,.08,0xe6d8c0);cube(world,x,4.9,-8.28,2.8,.12,.08,0xe6d8c0);cube(world,x,3.25,-8.3,3.5,.2,.5,0xe3d2b8);}
+ cube(world,7.5,3.4,-8.48,2.7,6.8,.22,0x563d31);cube(world,7.5,3.4,-8.32,2.35,6.45,.06,0x6d4937);cube(world,8.45,3.25,-8.2,.12,.32,.12,0xd8b66e);
+ cube(world,7.5,.35,-5.2,8,.7,6.3,0xa88b6b);cube(world,7.5,.8,-7.5,7,.2,2.1,0x765c49);for(const x of [4.1,10.9]){cube(world,x,2.8,-7.4,.28,5.6,.28,0xe4d3b7);cube(world,x,5.7,-7.4,.55,.22,.55,0xb79b79);}
+ cube(world,7.5,.16,-1.8,5.8,.32,2.4,0xbba88c);cube(world,7.5,.1,2.2,4.4,.2,6,0xc7b99f);cube(world,7.5,.08,6.7,3.4,.16,4,0xd2c4a8);
+ for(const x of [-10,-6,0,12]){cube(world,x,.25,-2,2.2,.5,3.2,0x5c704d);for(let j=0;j<3;j++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,1),mat([0x53774d,0x648451,0x496b49][j]));bush.position.set(x-.6+j*.6,.9,-2);world.add(bush);}}
+ for(const [x,z] of [[-15,3],[-14,-7],[15,5],[15,-3]])tree(x,z);for(const x of [2.8,12.2]){cube(world,x,.55,3,.16,1.1,.16,0x4a4b43);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),mat(0xf2dca2));lamp.position.set(x,1.2,3);world.add(lamp);}
+}
+function buildLivingroom(){
+ setBackground(0x6f7b85);ground(0x6b5b50);cube(world,0,4.5,-7,24,9,.45,0xd8c5aa);cube(world,-12,4.5,0,.45,9,15,0xcdb99f);cube(world,12,4.5,0,.45,9,15,0xcdb99f);cube(world,0,9,0,24,.25,15,0x55483f);
+ cube(world,0,.08,0,22,.12,13,0x8c735e);cube(world,0,.18,1,12,.12,7,0x9c8066);cube(world,-4,.8,-3,6,1.1,1.6,0x536a66);cube(world,-4,1.5,-3.6,6,1.2,.55,0x657d77);cube(world,-6.7,1.15,-3,.45,1.3,1.6,0x455b56);cube(world,-1.3,1.15,-3,.45,1.3,1.6,0x455b56);
+ cube(world,1,.65,-.2,4,.22,2.4,0x76523c);for(const x of [-.6,2.6])for(const z of [-1,.6])cube(world,x,.32,z,.14,.7,.14,0x533c30);cube(world,8,1.2,-6,5,2.4,1,0x72513d);cube(world,-7,4.5,-6.65,3.2,2.5,.15,0x72513d);cube(world,-7,4.5,-6.53,2.9,2.2,.05,0x9db7bc);
+ cube(world,9,3,-1,.18,6,.18,0x51483e);const shade=new THREE.Mesh(new THREE.ConeGeometry(.8,1.1,8),mat(0xe0c69a));shade.position.set(9,6,-1);world.add(shade);
 }
 function buildEnvironment(name){world.traverse(o=>{if(o.geometry)o.geometry.dispose();});world.clear();const f={school:buildSchool,corridor:buildCorridor,gym:buildGym,store:buildShop,shop:buildShop,office:buildOffice,home:buildHome,livingroom:buildLivingroom};(f[name]||buildSchool)();}
 
