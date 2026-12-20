@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.venv/
+__pycache__/
+episodes/*/frames/
+episodes/*/narration.mp3
+episodes/*/words.json
+episodes/*/episode.mp4
