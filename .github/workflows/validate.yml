@@ -1,0 +1,51 @@
+name: Story Studio validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install dependencies
+        run: npm ci
+      - name: Build production bundle
+        run: npm run build
+      - name: Compile Python renderer
+        run: python -m py_compile scripts/run_episode.py
+      - name: Validate episode data and narration separation
+        run: |
+          python - <<'PY'
+          import json, pathlib, re
+          root=pathlib.Path('.')
+          story=json.loads((root/'episodes/ep001/story.json').read_text())
+          narration=(root/'episodes/ep001/narration.txt').read_text().strip()
+          assert len(story['shots']) >= 12
+          assert story['duration'] >= 60
+          assert abs(story['shots'][0]['start']) < 0.001
+          assert abs(story['shots'][-1]['end']-story['duration']) < 0.1
+          for a,b in zip(story['shots'],story['shots'][1:]):
+              assert abs(a['end']-b['start']) < 0.1, (a,b)
+          for shot in story['shots']:
+              assert shot.get('environment')
+              assert shot.get('camera',{}).get('from') and shot.get('camera',{}).get('to')
+              assert len(shot.get('characters',[])) == len(shot.get('positions',[]))
+          assert not re.search(r'\b(camera|lighting|render|scene direction|voice instruction)\b', narration, re.I)
+          print(f"PASS: {len(story['shots'])} shots, {story['duration']}s, story-only narration.")
+          PY
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Render representative scene frames
+        run: node scripts/smoke_render.mjs
