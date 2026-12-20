@@ -133,6 +133,10 @@ function actionPose(c,action,t,p,target=null,end=null){
   } else if(action==='phone'){
     c.rightArm.rotation.x=-1.18;c.rightArm.rotation.z=-.28;
     c.head.rotation.x=.18;c.head.rotation.y=-.08;
+  } else if(action==='help'){
+    c.leftLeg.rotation.x=-.65;c.rightLeg.rotation.x=-.65;c.root.position.y-=.22;
+    c.leftArm.rotation.x=-1.25;c.leftArm.rotation.z=-.28;c.rightArm.rotation.x=-.45;
+    c.head.rotation.x=-.18;
   } else if(action==='workout'){
     const curl=(Math.sin(t*2.4)+1)*.5;c.leftArm.rotation.x=-.25-1.05*curl;c.rightArm.rotation.x=-.25-1.05*((Math.sin(t*2.4+Math.PI)+1)*.5);
     c.leftLeg.rotation.x=.04;c.rightLeg.rotation.x=-.04;c.head.rotation.x=.08;
