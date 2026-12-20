@@ -102,7 +102,14 @@ function actionPose(c,action,t,p,target=null,end=null){
   c.head.rotation.set(0,0,0);c.root.rotation.set(0,0,0);
   c.root.position.copy(c.home);
   c.root.rotation.y=c.homeYaw;
-  if(action==='walk'||action==='leave'){
+  if(action==='approach_knock'){
+    if(end)c.root.position.lerpVectors(c.home,end,Math.min(1,p/.72));
+    c.leftLeg.rotation.x=-walk*.3;c.rightLeg.rotation.x=walk*.3;
+    c.leftArm.rotation.x=walk*.2;
+    c.rightArm.rotation.x=p<.72? -walk*.2 : -.95+Math.sin(t*13)*.16;
+    c.rightArm.rotation.z=-.08;
+    if(p>=.72)c.root.rotation.y=Math.PI;
+  } else if(action==='walk'||action==='leave'){
     if(end)c.root.position.lerpVectors(c.home,end,q);
     else c.root.position.x+=(action==='leave'?2.8:1.7)*q;
     c.leftArm.rotation.x=walk*.5;c.rightArm.rotation.x=-walk*.5;
