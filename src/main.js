@@ -86,17 +86,53 @@ function makeCharacter(name){
  const sh=new THREE.Mesh(new THREE.CircleGeometry(.8,24),new THREE.MeshBasicMaterial({color:0x1d252b,transparent:true,opacity:.2,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.015;root.add(sh);
  return {root,head,leftArm,rightArm,leftLeg,rightLeg,home:new THREE.Vector3(),homeYaw:0};
 }
-function actionPose(c,action,t,p){
- const walk=Math.sin(t*5.5);c.leftArm.rotation.set(0,0,0);c.rightArm.rotation.set(0,0,0);c.leftLeg.rotation.set(0,0,0);c.rightLeg.rotation.set(0,0,0);c.head.rotation.set(0,0,0);c.root.rotation.z=0;c.root.position.copy(c.home);
- if(action==='walk'||action==='leave'){c.leftArm.rotation.x=walk*.48;c.rightArm.rotation.x=-walk*.48;c.leftLeg.rotation.x=-walk*.55;c.rightLeg.rotation.x=walk*.55;c.root.position.x+=Math.sin(t*1.6)*.35;c.root.position.y=Math.abs(Math.sin(t*5.5))*.07;if(action==='leave')c.root.position.x+=p*1.8;}
- else if(action==='shock'){c.head.rotation.x=-.12;c.leftArm.rotation.z=-.65;c.rightArm.rotation.z=.65;}
- else if(action==='talk'||action==='argue'){c.leftArm.rotation.x=-.45+Math.sin(t*5)*.12;c.rightArm.rotation.x=-.5+Math.sin(t*5+.8)*.18;c.head.rotation.y=Math.sin(t*2)*.08;}
- else if(action==='kiss'){c.head.rotation.x=.18;c.root.rotation.y+=.08;}
- else if(action==='reject'){c.rightArm.rotation.x=-.9;c.head.rotation.y=Math.sin(t*3)*.04;}
- else if(action==='work'){c.head.rotation.x=.16;c.leftArm.rotation.x=-.75+Math.sin(t*3)*.08;c.rightArm.rotation.x=-.75+Math.sin(t*3+.6)*.08;}
- else if(action==='phone'){c.rightArm.rotation.x=-1.2;c.rightArm.rotation.z=-.2;c.head.rotation.x=.15;}
- else if(action==='faint'){c.root.rotation.z=-1.42;c.root.position.y=-.15;c.leftArm.rotation.z=-1.1;c.rightArm.rotation.z=.8;}
- else{c.root.position.y=Math.sin(t*1.8)*.018;c.head.rotation.y=Math.sin(t*1.1)*.025;}
+function smooth(p){return p*p*(3-2*p);}
+function actionPose(c,action,t,p,target=null,end=null){
+  const phase=t*5.5,walk=Math.sin(phase),q=smooth(Math.max(0,Math.min(1,p)));
+  c.leftArm.rotation.set(0,0,0);c.rightArm.rotation.set(0,0,0);
+  c.leftLeg.rotation.set(0,0,0);c.rightLeg.rotation.set(0,0,0);
+  c.head.rotation.set(0,0,0);c.root.rotation.set(0,0,0);
+  c.root.position.copy(c.home);
+  c.root.rotation.y=c.homeYaw;
+  if(action==='walk'||action==='leave'){
+    if(end)c.root.position.lerpVectors(c.home,end,q);
+    else c.root.position.x+=(action==='leave'?2.8:1.7)*q;
+    c.leftArm.rotation.x=walk*.5;c.rightArm.rotation.x=-walk*.5;
+    c.leftLeg.rotation.x=-walk*.62;c.rightLeg.rotation.x=walk*.62;
+    c.root.position.y+=Math.abs(Math.sin(phase))*.075;
+    if(target){const dx=target.x-c.root.position.x,dz=target.z-c.root.position.z;c.root.rotation.y=Math.atan2(dx,dz);}
+  } else if(action==='kiss'){
+    if(target){const dx=target.x-c.home.x,dz=target.z-c.home.z;c.root.rotation.y=Math.atan2(dx,dz);}
+    c.head.rotation.x=.12;c.root.position.x+=(target&&target.x<c.home.x?-.12:.12);
+    c.leftArm.rotation.x=-.12;c.rightArm.rotation.x=-.12;
+  } else if(action==='shock'){
+    c.head.rotation.x=-.14;c.leftArm.rotation.z=-.58;c.rightArm.rotation.z=.58;
+    c.root.position.z+=.08*Math.sin(p*Math.PI);
+  } else if(action==='talk'||action==='argue'){
+    if(target){const dx=target.x-c.home.x,dz=target.z-c.home.z;c.root.rotation.y=Math.atan2(dx,dz);}
+    c.leftArm.rotation.x=-.35+Math.sin(t*4.2)*.18;
+    c.rightArm.rotation.x=-.58+Math.sin(t*4.2+.8)*.22;
+    c.rightArm.rotation.z=action==='argue'?.35:.08;
+    c.head.rotation.y=Math.sin(t*2.1)*.09;
+  } else if(action==='reject'){
+    c.rightArm.rotation.x=-1.05;c.rightArm.rotation.z=-.22;
+    c.root.position.x-=.32*q;c.head.rotation.y=-.12;
+  } else if(action==='work'){
+    c.head.rotation.x=.2;
+    c.leftArm.rotation.x=-.82+Math.sin(t*3.2)*.07;
+    c.rightArm.rotation.x=-.82+Math.sin(t*3.2+.6)*.07;
+    c.leftArm.rotation.z=.12;c.rightArm.rotation.z=-.12;
+  } else if(action==='phone'){
+    c.rightArm.rotation.x=-1.18;c.rightArm.rotation.z=-.28;
+    c.head.rotation.x=.18;c.head.rotation.y=-.08;
+  } else if(action==='faint'){
+    c.root.rotation.z=-1.48*q;c.root.position.y=-.2*q;
+    c.leftArm.rotation.z=-.9*q;c.rightArm.rotation.z=.72*q;
+    c.leftLeg.rotation.x=.18*q;c.rightLeg.rotation.x=-.18*q;
+  } else if(action==='idle'){
+    c.root.position.y=Math.sin(t*1.8)*.018;
+    c.head.rotation.y=Math.sin(t*1.1)*.025;
+  }
 }
 function stageShot(s){
  buildEnvironment(s.environment||'school');characters.clear();
@@ -104,13 +140,19 @@ function stageShot(s){
  (s.characters||[]).forEach((name,i)=>{const c=makeCharacter(name),pos=(s.positions||[])[i]||[0,0,0];c.home.set(pos[0],pos[1],pos[2]);c.root.position.copy(c.home);c.homeYaw=(s.rotations||[])[i]||0;c.root.rotation.y=c.homeYaw;world.add(c.root);characters.set(name,c);});
  document.querySelector('#title').textContent=s.label||'';
 }
-function smooth(p){return p*p*(3-2*p);}
 let lastShot=-1;
 window.renderAt=(t,caption='')=>{
  const shots=story.shots;let i=shots.findIndex(s=>t>=s.start&&t<s.end);if(i<0)i=shots.length-1;const s=shots[i];
  if(i!==lastShot){stageShot(s);lastShot=i;}
  const p=Math.max(0,Math.min(1,(t-s.start)/Math.max(.001,s.end-s.start)));
- for(const [name,c] of characters){actionPose(c,(s.actions||{})[name]||'idle',t,p);c.root.rotation.y=c.homeYaw;}
+ for(const [name,c] of characters){
+   const idx=(s.characters||[]).indexOf(name);
+   const partner=(s.characters||[]).find(n=>n!==name);
+   const target=partner?characters.get(partner)?.home:null;
+   const rawEnd=(s.endPositions||[])[idx];
+   const end=rawEnd?new THREE.Vector3(rawEnd[0],rawEnd[1],rawEnd[2]):null;
+   actionPose(c,(s.actions||{})[name]||'idle',t,p,target,end);
+ }
  const from=s.camera?.from||[7,5,12],to=s.camera?.to||[0,1.5,0],move=s.camera?.move||'push';
  let x=from[0],y=from[1],z=from[2];
  if(move==='push'){x+=(to[0]-from[0])*.08*p;y+=.12*p;z+=(to[2]-from[2])*.08*p;}
