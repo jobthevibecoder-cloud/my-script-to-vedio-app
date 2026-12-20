@@ -15,8 +15,8 @@ await page.goto(`http://127.0.0.1:5173/?episode=${episodeId}`,{waitUntil:'networ
 await page.waitForFunction(()=>typeof window.renderAt==='function');
 const fps=story.fps||24,total=Math.ceil(story.duration*fps);
 for(let i=0;i<total;i++){
- const t=i/fps,s=story.shots.find(x=>t>=x.start&&t<x.end)||story.shots.at(-1),w=words.find(x=>t>=x.start&&t<x.end);
- await page.evaluate(({t,c})=>window.renderAt(t,c),{t,c:w?w.text:(s.label||'')});
+ const t=i/fps,s=story.shots.find(x=>t>=x.start&&t<x.end)||story.shots.at(-1),wi=words.findIndex(x=>t>=x.start&&t<x.end),w=wi>=0?words[wi]:null;
+ let caption=''; if(w){const parts=[];let j=wi;while(j<words.length&&parts.length<4&&words[j].start<t+1.55){parts.push(words[j].text);j++;}caption=parts.join(' ');} await page.evaluate(({t,c})=>window.renderAt(t,c),{t,c:caption});
  await page.screenshot({path:path.join(out,String(i).padStart(6,'0')+'.jpg'),type:'jpeg',quality:88});
  if(i%120===0)console.log('Rendered',i,'/',total);
 }
