@@ -19,7 +19,8 @@ if not shutil.which("ffmpeg"):
     run(["apt-get", "install", "-y", "-qq", "ffmpeg"])
 
 # Generate narration and word-boundary captions if this episode has no audio yet.
-if not (EP / "narration.mp3").exists():
+generated_narration = not (EP / "narration.mp3").exists()
+if generated_narration:
     run([sys.executable, "scripts/make_narration.py", str(EP)])
 else:
     print("Using existing narration.mp3")
@@ -44,8 +45,17 @@ if not words_file.exists():
     print(f"Created approximate word captions: {len(aligned)} words")
 
 
-story = json.loads((EP / "story.json").read_text(encoding="utf-8"))
+story_path = EP / "story.json"
+story = json.loads(story_path.read_text(encoding="utf-8"))
 duration = float(sp.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(EP/"narration.mp3")], text=True).strip())
+if not generated_narration:
+    old_duration = float(story["duration"])
+    scale = duration / old_duration
+    for shot in story["shots"]:
+        shot["start"] = round(float(shot["start"]) * scale, 3)
+        shot["end"] = round(float(shot["end"]) * scale, 3)
+    story["duration"] = round(duration, 3)
+    story_path.write_text(json.dumps(story, indent=2), encoding="utf-8")
 if duration < 60:
     raise SystemExit(f"STOP: narration is {duration:.1f}s. Minimum episode duration is 60 seconds.")
 print(f"Duration check passed: {duration:.1f}s")
