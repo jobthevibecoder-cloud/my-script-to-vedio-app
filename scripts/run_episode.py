@@ -27,7 +27,7 @@ if not audio_url and url_file.exists():
 
 def probe_audio(path):
     """Return duration when ffprobe recognizes a complete audio file, else None."""
-    result = sp.run(
+    result = subprocess.run(
         ["ffprobe", "-v", "error", "-show_entries", "format=duration",
          "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
         text=True, capture_output=True
