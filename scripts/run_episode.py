@@ -71,7 +71,7 @@ if abs(duration - old_duration) > 0.05:
 words_file = EP / "words.json"
 if not words_file.exists():
     tokens = (EP / "narration.txt").read_text(encoding="utf-8").split()
-    weights = [max(1, len(token.strip(".,!?;:\\"'()"))) for token in tokens]
+    weights = [max(1, len(token.strip(".,!?;:\\\"'()"))) for token in tokens]
     total_weight = sum(weights) or 1
     cursor = 0.0
     aligned = []
