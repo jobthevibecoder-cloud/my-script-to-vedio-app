@@ -1,21 +1,29 @@
 # Three Story Studio
 
-Reusable Three.js low-poly storytelling renderer. The shared renderer and procedural 3D world live in this repository; episode-specific storyboards and narration live under `episodes/epNNN/`.
+Reusable Three.js low-poly storytelling renderer. The shared renderer and procedural 3D sets live in this repository; episode-specific narration and storyboards live under `episodes/epNNN/`.
 
-## Episode 001 — Kaggle workflow
+## EP001 — Kaggle workflow
 
-Download/open [EP001_Kaggle.ipynb](episodes/ep001/EP001_Kaggle.ipynb) in Kaggle and run its three code cells in order:
+Open [EP001_Kaggle.ipynb](episodes/ep001/EP001_Kaggle.ipynb) in Kaggle and run its three cells in order:
 
-1. Clone/pull this repository.
-2. Run `python scripts/run_episode.py ep001` to prepare narration and render frames.
-3. Use FFmpeg to package the frames and narration into `episodes/ep001/episode.mp4`.
+1. Clone or pull the studio.
+2. Run `python scripts/run_episode.py ep001` to validate the narration source, create caption timings, and render the scene sequence.
+3. Package the frames and narration into `episodes/ep001/episode.mp4`.
 
-The final MP4 is 1080×1920, H.264/AAC, 24 fps. The render process rejects narration shorter than 60 seconds and the packaging cell checks the finished MP4 duration again.
+The final video is 1080×1920, H.264/AAC, 24 fps, and at least 60 seconds. The renderer uses software WebGL through Playwright/Chromium so it can run without a dedicated GPU.
+
+## Production rules
+
+- `narration.txt` contains only the words intended to be spoken. Never put production directions, camera instructions, voice rules, sound cues, or stage directions in it.
+- The voice file must match the exact narration text. The runner checks a SHA-256 source record and refreshes audio if the text changes.
+- `story.json` controls sets, shot timing, camera positions, character blocking, and simple character actions. These instructions are visual only and are never sent to the narrator.
+- Captions are formed from the narration words only. The current timings are approximate; word-level alignment can be added when available.
+- Each environment is built as its own set: school grounds, corridor, gym, food shop, office, and home.
 
 ## Adding future episodes
 
-Create `episodes/ep002/` with `story.json` and `narration.txt`, then create a copy of the episode notebook and change the episode ID in its render and packaging cells. The renderer loads the selected episode's JSON dynamically; it is not hard-wired to EP001.
+Create `episodes/ep002/` with `story.json` and `narration.txt`, then copy the episode notebook and change the episode ID in its render and packaging cells. The renderer loads the selected episode's JSON dynamically.
 
 ## Runtime
 
-The Kaggle runner installs Python dependencies from `requirements.txt`, Node dependencies from `package.json`, and Chromium for Playwright. It also installs FFmpeg if it is missing. The current narration fallback uses Edge TTS and produces word-boundary timing data for captions. A pre-generated `narration.mp3` in an episode folder is preserved and used instead.
+Python dependencies are listed in `requirements.txt`; Node dependencies are in `package.json`. Kaggle installs Chromium for Playwright and FFmpeg when needed.
