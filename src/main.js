@@ -41,16 +41,39 @@ function buildCorridor(){
  for(let x=-8;x<=8;x+=8)cube(world,x,7.85,0,2.2,.12,1.1,0xffedc5);
 }
 function buildGym(){
- setBackground(0x8297a8);ground(0x555d64);
- cube(world,0,5,-9,30,10,.55,0x667985);cube(world,-15,5,0,.55,10,18,0x687b87);cube(world,15,5,0,.55,10,18,0x687b87);cube(world,0,10,0,30,.35,18,0x46535d);
- for(let x=-11;x<=11;x+=5){cube(world,x,7.4,-8.65,3.6,2.4,.12,0x9fc3cf);cube(world,x,7.4,-8.53,.09,2.5,.08,0xe2dfd2);cube(world,x,3.5,-8.62,3.5,4.6,.12,0x283b47);cube(world,x,3.5,-8.53,3.25,4.35,.05,0x7898a5);}
- for(let x=-13;x<=13;x+=2.2)cube(world,x,.005,0,2.05,.025,17,0x765f4d);for(let x of [-7,7])cube(world,x,.035,0,.055,.02,15,0xe3d5b9);
- cube(world,-10,1.1,-2,3.8,.22,1,0x333b42);cube(world,-10,.55,-2,3.8,.16,.85,0x4a555c);
- for(let i=0;i<5;i++){const x=-11.4+i*.7;cube(world,x,1.55,-2,.18,.8,.18,0x343a40);cube(world,x-.23,1.55,-2,.28,.48,.48,0x242b32);cube(world,x+.23,1.55,-2,.28,.48,.48,0x242b32);}
- cube(world,7,.72,-1,3.5,.28,1.2,0x34404a);cube(world,7,.95,-1,3.1,.18,1,0x8b5b43);
- for(let x of [5.2,8.8])cube(world,x,2.7,-4,.22,5,.22,0x343e48);cube(world,7,4.8,-4,3.5,.12,.12,0xadb7bb);for(let x of [5.35,8.65])cube(world,x,4.8,-4,.45,.85,.85,0x303941);
- for(let x of [-5,0,5]){cube(world,x,.8,-6,1.8,.18,3,0x303b43);cube(world,x,1.9,-7.2,.12,2,.12,0x3b454c);cube(world,x,2.9,-7.2,1.2,.8,.12,0x202a31);}
- cube(world,12,6,-8.3,1.1,1.1,.16,0xe8e0d2);cube(world,12,6,-8.18,.8,.8,.05,0x263746);for(let x=-9;x<=9;x+=6)cube(world,x,9.75,-1,3,.08,1.1,0xf5e5c2);
+ setBackground(0x899eac);ground(0x4d565e);
+ // Full fitness-club shell: deep rear wall, side walls and a high industrial ceiling.
+ cube(world,0,5,-9,30,10,.55,0x687a83);cube(world,-15,5,0,.55,10,18,0x62727c);cube(world,15,5,0,.55,10,18,0x62727c);cube(world,0,10,0,30,.35,18,0x3e4c55);
+ // Bright upper windows and broad mirror panels make the room feel open and occupied.
+ for(let x=-11;x<=11;x+=5.5){cube(world,x,7.45,-8.64,4.2,2.25,.12,0xa8cbd4);cube(world,x,7.45,-8.52,.1,2.35,.08,0xe4e1d5);cube(world,x,7.45,-8.51,4.3,.1,.08,0xe4e1d5);}
+ for(let x=-10;x<=10;x+=5){cube(world,x,4.45,-8.61,4.25,3.4,.12,0x253640);cube(world,x,4.45,-8.5,4.03,3.18,.05,0x78949d);cube(world,x,4.45,-8.43,.07,3.15,.04,0xc5d0ce);}
+ // Rubber training lanes and floor markings.
+ for(let x=-13;x<=13;x+=2.6)cube(world,x,.012,0,2.45,.025,17,0x657079);
+ for(let x of [-8,0,8])cube(world,x,.035,0,.07,.02,16,0xe5d8bc);
+ for(let z of [-6,0,6])cube(world,0,.036,z,27,.02,.06,0x9aa4a6);
+ // Long dumbbell rack, with visible paired weights along the left wall.
+ cube(world,-11,.75,-3.2,5.4,.22,1.15,0x27343b);cube(world,-11,1.25,-3.2,5.1,.16,.95,0x879398);
+ for(let i=0;i<7;i++){const x=-13.1+i*.7;const g=new THREE.Group();world.add(g);const bar=new THREE.Mesh(new THREE.CylinderGeometry(.065,.065,.62,10),mat(0x9ea6a8));bar.rotation.z=Math.PI/2;bar.position.set(x,1.63,-3.2);g.add(bar);for(const dx of [-.34,.34]){const plate=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.16,10),mat(0x303942));plate.rotation.z=Math.PI/2;plate.position.set(x+dx,1.63,-3.2);g.add(plate);}}
+ // Adjustable bench and a second flat bench in the foreground-side lane.
+ cube(world,-7,.75,-.7,3.6,.22,1.05,0x2b353d);cube(world,-7,1.08,-.7,3.25,.35,.9,0x8c5d46);
+ for(const x of [-8.35,-5.65])cube(world,x,.4,-.7,.16,.8,.16,0x323d45);
+ cube(world,-1,.62,-5.4,3.1,.2,1.05,0x303b43);cube(world,-1,.96,-5.4,2.9,.38,.9,0x775540);
+ // Squat rack / power cage with barbell and large plates.
+ for(const x of [5.6,9.7]){cube(world,x,2.8,-4.4,.22,5.6,.22,0x313d45);cube(world,x,2.8,-4.4,.42,.12,.42,0x59656b);for(let y=1;y<5;y+=.65)cube(world,x,y,-4.25,.28,.08,.08,0xb4a27e);}
+ cube(world,7.65,4.35,-4.4,4.5,.15,.15,0xb3bdc0);
+ for(const x of [5.45,9.85]){const plate=new THREE.Mesh(new THREE.CylinderGeometry(.58,.58,.22,12),mat(0x303a42));plate.rotation.z=Math.PI/2;plate.position.set(x,4.35,-4.4);world.add(plate);}
+ // Two treadmills along the right-side lane.
+ for(const x of [11.4,12.9]){cube(world,x,.55,1.1,1.1,.18,3.1,0x252f37);cube(world,x,.68,1.1,.85,.08,2.65,0x4a555c);for(const dx of [-.42,.42]){cube(world,x+dx,1.45,-.05,.09,1.8,.09,0x313c44);cube(world,x+dx,2.35,.55,.1,.1,1.4,0x89979b);}cube(world,x,2.4,-.02,1,.12,.12,0x303b43);}
+ // Storage lockers, water station and wall-mounted fitness boards.
+ for(let x=-13;x<=-9;x+=1.35){cube(world,x,2.1,-8.15,1.1,4.1,.18,0x52636c);cube(world,x,2.1,-8.02,.9,3.9,.05,0x74858a);cube(world,x+.32,2.1,-7.96,.05,.25,.04,0xc8b58d);}
+ cube(world,13.65,1.8,-6.9,1.1,3.4,.8,0x9fb8b9);cube(world,13.65,3.6,-6.9,1.15,.18,.85,0xd8dfd8);
+ cube(world,0,6.2,-8.28,3.8,1.1,.12,0x263d49);cube(world,0,6.2,-8.18,3.45,.82,.05,0xc1d2d0);
+ // Ceiling beams and bright rectangular light panels.
+ for(let x=-12;x<=12;x+=6){cube(world,x,9.74,0,.18,.12,17,0x65727a);cube(world,x,9.58,-1,2.5,.1,1.25,0xf4e8c9);}
+ for(let z of [-5,2,7])cube(world,0,9.82,z,27,.08,.15,0x35444e);
+ // Entrance door and reception-style divider at the far side.
+ cube(world,13.8,3.2,-8.55,1.8,6.4,.16,0x43535b);cube(world,13.8,3.2,-8.43,1.45,6.05,.05,0x8caeb4);
+ cube(world,10.8,1.1,-7.3,3.2,.2,1.2,0x6c5644);
 }
 function buildShop(){
  setBackground(0x9bb3c4);ground(0x877966);cube(world,0,3,-7,24,6,.5,0xe7d7bd);cube(world,0,6,-7,24,.35,.7,0x4f6b63);
@@ -67,16 +90,39 @@ function buildOffice(){
  for(let x=-8;x<=8;x+=4)cube(world,x,8,-1,.4,.12,2,0xf0dfb8);
 }
 function buildHome(){
- setBackground(0x8b9aaa);ground(0x718064);cube(world,0,.15,1,42,.3,34,0x879078);
- for(let x=-18;x<=18;x+=3){cube(world,x,1.15,12,.18,2.3,.18,0x795b43);cube(world,x,2.25,12,.18,.16,.18,0xc2a77d);}cube(world,0,1.85,12,39,.18,.18,0xc2a77d);
+ setBackground(0x8b9aaa);ground(0x718064);
+ // Residential plot and a broad paved street/drive leading to the front path.
+ cube(world,0,.15,1,46,.3,38,0x879078);cube(world,0,-.02,17,48,.12,5,0x555e61);cube(world,0,.045,17,48,.025,.12,0xd9c99f);
+ // Low front boundary fence with a deliberate pedestrian gate opening.
+ for(let x=-20;x<=1;x+=3){cube(world,x,1.05,12,.18,2.1,.18,0x795b43);cube(world,x,2.1,12,.18,.16,.18,0xc2a77d);}
+ for(let x=14;x<=20;x+=3){cube(world,x,1.05,12,.18,2.1,.18,0x795b43);cube(world,x,2.1,12,.18,.16,.18,0xc2a77d);}
+ for(let z of [10.2,11.1]){cube(world,-9.5,1.4,z,21,.13,.13,0xc2a77d);cube(world,17,1.4,z,6,.13,.13,0xc2a77d);}
+ // House body, side return walls, pitched roof, fascia and chimney.
  cube(world,0,4.8,-8,24,9.6,.8,0xd7c5aa);cube(world,-11.6,4.8,-3,.8,9.6,10,0xc9b89f);cube(world,11.6,4.8,-3,.8,9.6,10,0xc9b89f);
  const a=cube(world,-6.1,10,-7.7,13,.42,11,0x59433a);a.rotation.z=-.42;const b=cube(world,6.1,10,-7.7,13,.42,11,0x59433a);b.rotation.z=.42;cube(world,0,10.9,-7.7,.35,.4,12,0x493a34);
- for(const x of [-8,-2]){cube(world,x,4.9,-8.48,3.2,3.1,.18,0x6a4b38);cube(world,x,4.9,-8.36,2.8,2.7,.08,0x9fc1c9);cube(world,x,4.9,-8.29,.12,2.7,.08,0xe6d8c0);cube(world,x,4.9,-8.28,2.8,.12,.08,0xe6d8c0);cube(world,x,3.25,-8.3,3.5,.2,.5,0xe3d2b8);}
+ cube(world,-9.8,11,-7.8,1.8,3.6,1.5,0xb9aa95);cube(world,-9.8,13,-7.8,2.1,.25,1.8,0x59433a);
+ cube(world,0,5.1,-8.48,22,.25,.18,0xe7d9c4);cube(world,-11.4,4.8,-2,.25,9.3,9.8,0xbca98f);
+ // Window frames, glazing crossbars and flower boxes.
+ for(const x of [-8,-2]){cube(world,x,4.9,-8.48,3.2,3.1,.18,0x6a4b38);cube(world,x,4.9,-8.36,2.8,2.7,.08,0x9fc1c9);cube(world,x,4.9,-8.29,.12,2.7,.08,0xe6d8c0);cube(world,x,4.9,-8.28,2.8,.12,.08,0xe6d8c0);cube(world,x,3.25,-8.3,3.5,.2,.5,0xe3d2b8);cube(world,x,3.02,-8.05,2.6,.28,.42,0x6c7650);for(let j=0;j<4;j++){const f=new THREE.Mesh(new THREE.IcosahedronGeometry(.22,0),mat([0xc87567,0xe0b85d,0x9aaf79][j%3]));f.position.set(x-1+j*.65,3.28,-8.05);world.add(f);}}
+ // Main entrance, glass side light, porch canopy, trim, columns and layered steps.
  cube(world,7.5,3.4,-8.48,2.7,6.8,.22,0x563d31);cube(world,7.5,3.4,-8.32,2.35,6.45,.06,0x6d4937);cube(world,8.45,3.25,-8.2,.12,.32,.12,0xd8b66e);
- cube(world,7.5,.35,-5.2,8,.7,6.3,0xa88b6b);cube(world,7.5,.8,-7.5,7,.2,2.1,0x765c49);for(const x of [4.1,10.9]){cube(world,x,2.8,-7.4,.28,5.6,.28,0xe4d3b7);cube(world,x,5.7,-7.4,.55,.22,.55,0xb79b79);}
+ cube(world,9.7,3.6,-8.35,.9,4.7,.1,0x9bc2c5);cube(world,9.7,3.6,-8.27,.08,4.6,.04,0xe9ddca);
+ cube(world,7.5,7.1,-7.4,8,.24,3.2,0x59453a);cube(world,7.5,7.24,-7.4,8.4,.16,3.45,0x9c8063);
+ cube(world,7.5,.35,-5.2,8,.7,6.3,0xa88b6b);cube(world,7.5,.8,-7.5,7,.2,2.1,0x765c49);
+ for(const x of [4.1,10.9]){cube(world,x,2.8,-7.4,.28,5.6,.28,0xe4d3b7);cube(world,x,5.7,-7.4,.55,.22,.55,0xb79b79);}
  cube(world,7.5,.16,-1.8,5.8,.32,2.4,0xbba88c);cube(world,7.5,.1,2.2,4.4,.2,6,0xc7b99f);cube(world,7.5,.08,6.7,3.4,.16,4,0xd2c4a8);
- for(const x of [-10,-6,0,12]){cube(world,x,.25,-2,2.2,.5,3.2,0x5c704d);for(let j=0;j<3;j++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.62,1),mat([0x53774d,0x648451,0x496b49][j]));bush.position.set(x-.6+j*.6,.9,-2);world.add(bush);}}
- for(const [x,z] of [[-15,3],[-14,-7],[15,5],[15,-3]])tree(x,z);for(const x of [2.8,12.2]){cube(world,x,.55,3,.16,1.1,.16,0x4a4b43);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),mat(0xf2dca2));lamp.position.set(x,1.2,3);world.add(lamp);}
+ // Clearly visible stepping stones linking the gate, lawn and front steps.
+ for(let i=0;i<9;i++)cube(world,7.5,.12,8.9-i*1.25,3.25,.16,1.02,i%2?0xc9b99d:0xb8a88f);
+ // Porch bench, wall lights, planters and mail box at the gate.
+ cube(world,2.8,.72,-6.2,2.4,.18,.65,0x805a3f);for(const x of [1.9,3.7])cube(world,x,.38,-6.2,.12,.7,.12,0x563f31);
+ for(const x of [3.4,11.5]){cube(world,x,4.8,-8.02,.32,.8,.22,0x53483d);const glow=new THREE.Mesh(new THREE.SphereGeometry(.19,10,8),mat(0xf2dca2));glow.position.set(x,4.65,-7.88);world.add(glow);}
+ cube(world,12.5,1.15,9.7,.7,1.4,.7,0x70513b);cube(world,12.5,1.9,9.7,1.05,.25,.85,0x8b684c);
+ // Garden beds, shrubs, flower clusters and mature trees for a sense of place.
+ for(const [x,z] of [[-10,-2],[-5,-1],[0,-1],[12,-2],[14,4],[-15,4]]){cube(world,x,.22,z,2.4,.44,3.4,0x5c704d);for(let j=0;j<4;j++){const bush=new THREE.Mesh(new THREE.IcosahedronGeometry(.58,1),mat([0x53774d,0x648451,0x496b49][j%3]));bush.position.set(x-.7+j*.46,.86,z);world.add(bush);}for(let j=0;j<3;j++){const bloom=new THREE.Mesh(new THREE.IcosahedronGeometry(.17,0),mat([0xc87567,0xe1bd65,0xe1ddd0][j]));bloom.position.set(x-.55+j*.55,1.15,z-.12);world.add(bloom);}}
+ for(const [x,z] of [[-17,2],[-15,-7],[17,5],[17,-4],[0,15]])tree(x,z);
+ // Front walkway lights and a small boundary gate.
+ for(const x of [2.8,12.2]){cube(world,x,.55,3,.16,1.1,.16,0x4a4b43);const lamp=new THREE.Mesh(new THREE.SphereGeometry(.2,10,8),mat(0xf2dca2));lamp.position.set(x,1.2,3);world.add(lamp);}
+ cube(world,5.4,1.2,12,.12,2.3,.12,0x795b43);cube(world,9.6,1.2,12,.12,2.3,.12,0x795b43);cube(world,7.5,2.1,12,4.3,.15,.15,0xc2a77d);
 }
 function buildLivingroom(){
  setBackground(0x6f7b85);ground(0x6b5b50);cube(world,0,4.5,-7,24,9,.45,0xd8c5aa);cube(world,-12,4.5,0,.45,9,15,0xcdb99f);cube(world,12,4.5,0,.45,9,15,0xcdb99f);cube(world,0,9,0,24,.25,15,0x55483f);
@@ -191,6 +237,7 @@ window.renderAt=(t,caption='')=>{
    actionPose(c,action,t,p,target,end);
  }
  const from=s.camera?.from||[7,5,12],to=s.camera?.to||[0,1.5,0],move=s.camera?.move||'push';
+ const desiredFov=s.camera?.fov||34;if(camera.fov!==desiredFov){camera.fov=desiredFov;camera.updateProjectionMatrix();}
  let x=from[0],y=from[1],z=from[2];
  if(move==='push'){x+=(to[0]-from[0])*.08*p;y+=.12*p;z+=(to[2]-from[2])*.08*p;}
  if(move==='pull'){x-=.3*p;z+=1*p;}
