@@ -46,6 +46,7 @@ function buildGym(){
  const line=mat(0xf0e2c5);const mark=new THREE.Mesh(new THREE.PlaneGeometry(20,.09),line);mark.rotation.x=-Math.PI/2;mark.position.set(0,.01,0);world.add(mark);
  const center=new THREE.Mesh(new THREE.RingGeometry(2.1,2.2,48),line);center.rotation.x=-Math.PI/2;center.position.y=.02;world.add(center);
  cube(world,0,4,-6.7,.2,3,.2,0xe6e0d3);cube(world,0,5.4,-6.7,2.3,.18,.2,0xe6e0d3);
+ for(let x=-9;x<=9;x+=6){cube(world,x,.45,6,.22,.9,.22,0x5b5046);cube(world,x,.9,6,.9,.12,.9,0x9b7959);}
  const hoop=new THREE.Mesh(new THREE.TorusGeometry(.48,.07,8,24),mat(0xd56d39));hoop.position.set(0,4.7,-6.25);world.add(hoop);
  for(let x=-9;x<=9;x+=6)cube(world,x,.7,5,3,.18,1.4,0x76533b);
 }
@@ -60,6 +61,7 @@ function buildOffice(){
  for(let x=-9;x<=9;x+=6){cube(world,x,4,-6.65,4,6,.18,0x43576b);for(let y=1;y<=6;y+=1.5)cube(world,x,y,-6.5,3.7,.06,.08,0x7b8792);}
  cube(world,0,1.2,0,7,.3,3.2,0x80583c);cube(world,0,1.65,-.6,2.3,.18,1.4,0x493b32);cube(world,0,2.7,-1.1,1.6,1.7,.15,0x202b37);cube(world,0,2.7,-1,1.4,1.5,.04,0x8bb5c5);
  cube(world,-3,1.8,-1,1.2,1.8,1.2,0x5a4638);cube(world,4,2,-3,2.8,4,.3,0x4c5d68);
+ cube(world,7,1.4,-1.8,2.4,.18,1.1,0x9a7956);cube(world,7,1.9,-1.8,2.2,.12,.9,0x5a4638);
  for(let x=-8;x<=8;x+=4)cube(world,x,8,-1,.4,.12,2,0xf0dfb8);
 }
 function buildHome(){
@@ -67,6 +69,8 @@ function buildHome(){
  cube(world,6,3.4,-8.35,.28,6.8,.35,0x684a37);cube(world,9,3.4,-8.35,.28,6.8,.35,0x684a37);cube(world,7.5,6.8,-8.35,3.3,.28,.35,0x684a37);cube(world,7.5,3.3,-8.52,2.6,6.1,.12,0x5a4033);cube(world,8.4,3.2,-8.35,.12,.35,.15,0xd9b86d);
  cube(world,-2,1.15,-5,6,1.5,2.2,0x6c796f);cube(world,-2,2,-5,6,.35,2.25,0x9a7861);cube(world,-5,1.8,-5,1,2,.5,0x6c796f);cube(world,2,1.8,-5,1,2,.5,0x6c796f);
  cube(world,-3,2.8,-8.45,2.4,1.4,.15,0x725944);cube(world,-3,2.8,-8.32,2.1,1.1,.05,0x9cb4bd);
+ cube(world,7.5,.18,-4.8,7,.36,5.2,0x9b8064);cube(world,7.5,.32,-2.4,4.8,.64,1.2,0x80664f);cube(world,7.5,.12,-1.2,5.8,.24,1.2,0xb59a7c);
+ cube(world,4.8,1,-7.8,.18,2,.18,0x755a42);cube(world,10.2,1,-7.8,.18,2,.18,0x755a42);cube(world,7.5,7.4,-8.25,4,.16,.3,0xf0d6a0);
  cube(world,4,.1,0,14,.2,8,0xbca98f);cube(world,11,1,-2,.25,2,.25,0x755a42);cube(world,-3,1,-2,.25,2,.25,0x755a42);tree(-12,3);tree(14,4);
 }
 function buildEnvironment(name){world.traverse(o=>{if(o.geometry)o.geometry.dispose();});world.clear();const f={school:buildSchool,corridor:buildCorridor,gym:buildGym,store:buildShop,shop:buildShop,office:buildOffice,home:buildHome};(f[name]||buildSchool)();}
@@ -83,14 +87,18 @@ function makeCharacter(name){
  const rightArm=group(root);rightArm.position.set(.58,1.95,0);cube(rightArm,0,-.42,0,.25,.85,.28,cloth);cube(rightArm,0,-.9,.02,.25,.18,.28,skin);
  const leftLeg=group(root);leftLeg.position.set(-.25,.95,0);cube(leftLeg,0,-.43,0,.32,.9,.36,0x29313d);cube(leftLeg,0,-.91,.12,.38,.16,.55,0x292321);
  const rightLeg=group(root);rightLeg.position.set(.25,.95,0);cube(rightLeg,0,-.43,0,.32,.9,.36,0x29313d);cube(rightLeg,0,-.91,.12,.38,.16,.55,0x292321);
+ const phone=group(rightArm);phone.position.set(0,-.98,.18);cube(phone,0,0,0,.23,.36,.045,0x17212d);cube(phone,0,0,.026,.18,.29,.012,0x91b9c8);phone.visible=false;
+ const leftWeight=group(leftArm);leftWeight.position.set(0,-.98,.08);cube(leftWeight,0,0,0,.72,.16,.16,0x333943);cube(leftWeight,-.28,0,0,.2,.36,.36,0x333943);cube(leftWeight,.28,0,0,.2,.36,.36,0x333943);leftWeight.visible=false;
+ const rightWeight=group(rightArm);rightWeight.position.set(0,-.98,.08);cube(rightWeight,0,0,0,.72,.16,.16,0x333943);cube(rightWeight,-.28,0,0,.2,.36,.36,0x333943);cube(rightWeight,.28,0,0,.2,.36,.36,0x333943);rightWeight.visible=false;
  const sh=new THREE.Mesh(new THREE.CircleGeometry(.8,24),new THREE.MeshBasicMaterial({color:0x1d252b,transparent:true,opacity:.2,depthWrite:false}));sh.rotation.x=-Math.PI/2;sh.position.y=.015;root.add(sh);
- return {root,head,leftArm,rightArm,leftLeg,rightLeg,home:new THREE.Vector3(),homeYaw:0};
+ return {root,head,leftArm,rightArm,leftLeg,rightLeg,phone,leftWeight,rightWeight,home:new THREE.Vector3(),homeYaw:0};
 }
 function smooth(p){return p*p*(3-2*p);}
 function actionPose(c,action,t,p,target=null,end=null){
   const phase=t*5.5,walk=Math.sin(phase),q=smooth(Math.max(0,Math.min(1,p)));
   c.leftArm.rotation.set(0,0,0);c.rightArm.rotation.set(0,0,0);
   c.leftLeg.rotation.set(0,0,0);c.rightLeg.rotation.set(0,0,0);
+  c.phone.visible=action==='phone';c.leftWeight.visible=action==='workout';c.rightWeight.visible=action==='workout';
   c.head.rotation.set(0,0,0);c.root.rotation.set(0,0,0);
   c.root.position.copy(c.home);
   c.root.rotation.y=c.homeYaw;
@@ -125,8 +133,11 @@ function actionPose(c,action,t,p,target=null,end=null){
   } else if(action==='phone'){
     c.rightArm.rotation.x=-1.18;c.rightArm.rotation.z=-.28;
     c.head.rotation.x=.18;c.head.rotation.y=-.08;
+  } else if(action==='workout'){
+    const curl=(Math.sin(t*2.4)+1)*.5;c.leftArm.rotation.x=-.25-1.05*curl;c.rightArm.rotation.x=-.25-1.05*((Math.sin(t*2.4+Math.PI)+1)*.5);
+    c.leftLeg.rotation.x=.04;c.rightLeg.rotation.x=-.04;c.head.rotation.x=.08;
   } else if(action==='faint'){
-    c.root.rotation.z=-1.48*q;c.root.position.y=-.2*q;
+    c.root.rotation.z=-1.25*q;c.root.position.y=1.05*q;
     c.leftArm.rotation.z=-.9*q;c.rightArm.rotation.z=.72*q;
     c.leftLeg.rotation.x=.18*q;c.rightLeg.rotation.x=-.18*q;
   } else if(action==='idle'){
