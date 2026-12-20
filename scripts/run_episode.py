@@ -25,6 +25,25 @@ else:
     print("Using existing narration.mp3")
 
 import json, subprocess as sp
+words_file = EP / "words.json"
+if not words_file.exists():
+    # Fallback alignment for externally generated narration: distribute words
+    # proportionally across the audio so captions remain word-by-word.
+    tokens = (EP / "narration.txt").read_text(encoding="utf-8").split()
+    audio_len = float(sp.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(EP/"narration.mp3")], text=True).strip())
+    weights = [max(1, len(token.strip(".,!?;:\"'()"))) for token in tokens]
+    total_weight = sum(weights) or 1
+    cursor = 0.0
+    aligned = []
+    for token, weight in zip(tokens, weights):
+        start = audio_len * cursor / total_weight
+        cursor += weight
+        end = audio_len * cursor / total_weight
+        aligned.append({"text": token, "start": round(start, 3), "end": round(end, 3)})
+    words_file.write_text(json.dumps(aligned, indent=2), encoding="utf-8")
+    print(f"Created approximate word captions: {len(aligned)} words")
+
+
 story = json.loads((EP / "story.json").read_text(encoding="utf-8"))
 duration = float(sp.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(EP/"narration.mp3")], text=True).strip())
 if duration < 60:
