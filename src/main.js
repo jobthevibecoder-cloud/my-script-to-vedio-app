@@ -75,8 +75,8 @@ function buildHome(){
 }
 function buildEnvironment(name){world.traverse(o=>{if(o.geometry)o.geometry.dispose();});world.clear();const f={school:buildSchool,corridor:buildCorridor,gym:buildGym,store:buildShop,shop:buildShop,office:buildOffice,home:buildHome};(f[name]||buildSchool)();}
 
-const colors={john:0x356eaa,jane:0xd66e91,mike:0x454958,linda:0x6f9b70,friend:0xd4a34e};
-const skins={john:0x9b6548,jane:0x8b5a43,mike:0x9a684e,linda:0x9b684b,friend:0x93644b};
+const colors={john:0x356eaa,jane:0xd66e91,mike:0x454958,linda:0x6f9b70,friend:0xd4a34e,friend2:0x7c9eaf};
+const skins={john:0x9b6548,jane:0x8b5a43,mike:0x9a684e,linda:0x9b684b,friend:0x93644b,friend2:0x855d48};
 const characters=new Map();
 function makeCharacter(name){
  const root=group(),skin=skins[name]||0x9b684b,cloth=colors[name]||0x777777;
