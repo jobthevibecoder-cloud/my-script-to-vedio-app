@@ -7,7 +7,7 @@ EP001 V2 visual rebuild and render validation.
 - Reviewed the user-provided `episode.mp4`: 1080×1920, 24 fps, approximately 143.08 seconds.
 - The previous render used a single generic outdoor environment for every storyboard label.
 - Characters were static, face details were oriented away from the primary camera, and subtitles displayed oversized single words.
-- The narration source file itself contains only the story text; however, the existing audio has not yet been re-generated and verified against that exact text.
+- The narration source file contains only the story text. A fresh ElevenLabs generation was produced from that exact text and confirmed in the generation record.
 
 ## Completed in V2
 - Added `episodes/ep001/storyboard.md`: an 18-beat visual director's brief specifying composition, screen geography, character performance, camera and environment.
@@ -32,17 +32,17 @@ EP001 V2 visual rebuild and render validation.
 - Audio must pass FFprobe validation and match the SHA-256 of the narration text through `narration.meta.json`.
 
 ## Remaining work
-1. Finish the exact-text ElevenLabs generation (1,664 credits; generation started) and attach its fresh audio URL/source metadata.
-2. Complete scene-by-scene camera framing, detailed environmental dressing, and additional action choreography against the director storyboard.
-3. Run JavaScript syntax checks, Python compile checks, storyboard validation, and a browser render test. The current container could not reach GitHub to clone the repo, so these checks remain pending.
-4. Run all three Kaggle notebook cells and inspect the resulting MP4 at multiple timestamps.
-5. Fix any rendering or scene-composition issues found in the actual V2 output.
+1. Run the new browser smoke test and production build on a network-enabled runner; the current working container cannot resolve GitHub, and GitHub Actions has not yet reported a run.
+2. Run all three Kaggle notebook cells to download and validate the signed audio, render every frame, and package the MP4.
+3. Inspect the resulting MP4 at multiple timestamps and correct any visual defects found.
 
 ## Verification status
 - Video baseline inspected.
 - Repository files and prior implementation inspected.
-- Source changes committed to GitHub (director storyboard and character-action updates).
-- Syntax/build tests: NOT YET VERIFIED (container network could not reach GitHub).
+- Source changes committed to GitHub, including director storyboard, updated character actions/props, exact narration URL, smoke test and CI workflow.
+- ElevenLabs generation: COMPLETE; prompt is exactly the story narration, duration 109.6s.
+- Browser smoke test: IMPLEMENTED but NOT YET EXECUTED.
+- Production build/Python compile: NOT YET VERIFIED.
 - Full V2 render: NOT YET VERIFIED.
 - Final MP4: NOT YET GENERATED.
 - No claim of completion until the output video is inspected.
