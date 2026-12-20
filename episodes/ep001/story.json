@@ -600,7 +600,7 @@
         ]
       ],
       "actions": {
-        "jane": "walk"
+        "jane": "approach_knock"
       },
       "camera": {
         "from": [
@@ -634,9 +634,9 @@
       ],
       "positions": [
         [
-          1,
+          6.2,
           0,
-          3
+          -5.7
         ],
         [
           7.5,
