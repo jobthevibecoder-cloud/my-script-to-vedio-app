@@ -1,4 +1,4 @@
-import os, pathlib, subprocess, sys, time, socket, shutil
+import os, pathlib, subprocess, sys, time, socket, shutil, urllib.request
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 episode_id = sys.argv[1] if len(sys.argv) > 1 else "ep001"
 EP = ROOT / "episodes" / episode_id
@@ -18,63 +18,90 @@ if not shutil.which("ffmpeg"):
     run(["apt-get", "update", "-qq"])
     run(["apt-get", "install", "-y", "-qq", "ffmpeg"])
 
-# Generate narration and word-boundary captions if this episode has no audio yet.
-generated_narration = not (EP / "narration.mp3").exists()
-if generated_narration:
-    run([sys.executable, "scripts/make_narration.py", str(EP)])
-else:
-    print("Using existing narration.mp3")
+# Use the pre-generated ElevenLabs narration. Never silently fall back to Edge TTS.
+audio_path = EP / "narration.mp3"
+if not audio_path.exists():
+    url_file = EP / "narration_url.txt"
+    audio_url = os.environ.get("ELEVENLABS_AUDIO_URL", "").strip()
+    if not audio_url and url_file.exists():
+        audio_url = url_file.read_text(encoding="utf-8").strip()
+    if not audio_url:
+        raise SystemExit(
+            "Missing ElevenLabs narration. Add narration.mp3 to this episode, "
+            "or provide ELEVENLABS_AUDIO_URL / episodes/<episode>/narration_url.txt."
+        )
+    print("Downloading the approved ElevenLabs narration...")
+    try:
+        request = urllib.request.Request(audio_url, headers={"User-Agent": "Mozilla/5.0"})
+        with urllib.request.urlopen(request, timeout=90) as response, audio_path.open("wb") as out:
+            shutil.copyfileobj(response, out)
+    except Exception as exc:
+        audio_path.unlink(missing_ok=True)
+        raise SystemExit(
+            "Could not download the ElevenLabs audio. The temporary download link may have expired. "
+            "Replace episodes/<episode>/narration_url.txt with a fresh ElevenLabs download URL. "
+            f"Details: {exc}"
+        )
+    if audio_path.stat().st_size < 10_000:
+        audio_path.unlink(missing_ok=True)
+        raise SystemExit("Downloaded narration is unexpectedly small; check the ElevenLabs download link.")
 
-import json, subprocess as sp
-words_file = EP / "words.json"
-if not words_file.exists():
-    # Fallback alignment for externally generated narration: distribute words
-    # proportionally across the audio so captions remain word-by-word.
-    tokens = (EP / "narration.txt").read_text(encoding="utf-8").split()
-    audio_len = float(sp.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(EP/"narration.mp3")], text=True).strip())
-    weights = [max(1, len(token.strip(".,!?;:\"'()"))) for token in tokens]
-    total_weight = sum(weights) or 1
-    cursor = 0.0
-    aligned = []
-    for token, weight in zip(tokens, weights):
-        start = audio_len * cursor / total_weight
-        cursor += weight
-        end = audio_len * cursor / total_weight
-        aligned.append({"text": token, "start": round(start, 3), "end": round(end, 3)})
-    words_file.write_text(json.dumps(aligned, indent=2), encoding="utf-8")
-    print(f"Created approximate word captions: {len(aligned)} words")
+import json
+import subprocess as sp
+duration = float(sp.check_output(
+    ["ffprobe", "-v", "error", "-show_entries", "format=duration",
+     "-of", "default=noprint_wrappers=1:nokey=1", str(audio_path)], text=True
+).strip())
+if duration < 60:
+    raise SystemExit(f"STOP: narration is {duration:.1f}s. Minimum episode duration is 60 seconds.")
 
-
+# Scale scene timings to the actual narration length.
 story_path = EP / "story.json"
 story = json.loads(story_path.read_text(encoding="utf-8"))
-duration = float(sp.check_output(["ffprobe","-v","error","-show_entries","format=duration","-of","default=noprint_wrappers=1:nokey=1",str(EP/"narration.mp3")], text=True).strip())
-if not generated_narration:
-    old_duration = float(story["duration"])
+old_duration = float(story["duration"])
+if abs(duration - old_duration) > 0.05:
     scale = duration / old_duration
     for shot in story["shots"]:
         shot["start"] = round(float(shot["start"]) * scale, 3)
         shot["end"] = round(float(shot["end"]) * scale, 3)
     story["duration"] = round(duration, 3)
     story_path.write_text(json.dumps(story, indent=2), encoding="utf-8")
-if duration < 60:
-    raise SystemExit(f"STOP: narration is {duration:.1f}s. Minimum episode duration is 60 seconds.")
-print(f"Duration check passed: {duration:.1f}s")
 
-server = subprocess.Popen(["npm","run","dev","--","--host","127.0.0.1"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
+# Use exact word-boundary data if supplied; otherwise create approximate word captions.
+words_file = EP / "words.json"
+if not words_file.exists():
+    tokens = (EP / "narration.txt").read_text(encoding="utf-8").split()
+    weights = [max(1, len(token.strip(".,!?;:\\"'()"))) for token in tokens]
+    total_weight = sum(weights) or 1
+    cursor = 0.0
+    aligned = []
+    for token, weight in zip(tokens, weights):
+        start = duration * cursor / total_weight
+        cursor += weight
+        end = duration * cursor / total_weight
+        aligned.append({"text": token, "start": round(start, 3), "end": round(end, 3)})
+    words_file.write_text(json.dumps(aligned, indent=2), encoding="utf-8")
+    print(f"Created approximate word captions: {len(aligned)} words")
+
+print(f"ElevenLabs narration ready: {duration:.1f}s")
+server = subprocess.Popen(["npm", "run", "dev", "--", "--host", "127.0.0.1"], cwd=ROOT,
+                          stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT)
 try:
     ready = False
     for _ in range(60):
         try:
-            with socket.create_connection(("127.0.0.1",5173), timeout=1):
+            with socket.create_connection(("127.0.0.1", 5173), timeout=1):
                 ready = True
                 break
         except OSError:
             time.sleep(1)
     if not ready:
         raise RuntimeError("Vite server did not start on port 5173")
-    run(["node","scripts/render.mjs",str(EP/"story.json")])
+    run(["node", "scripts/render.mjs", str(EP / "story.json")])
 finally:
     server.terminate()
-    try: server.wait(timeout=10)
-    except sp.TimeoutExpired: server.kill()
+    try:
+        server.wait(timeout=10)
+    except sp.TimeoutExpired:
+        server.kill()
 print(f"Render complete. Next run the notebook's packaging cell for {EP/'episode.mp4'}.")
