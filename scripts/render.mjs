@@ -8,7 +8,7 @@ const story=JSON.parse(fs.readFileSync(storyPath,'utf8'));
 const folder=path.dirname(storyPath),wp=path.join(folder,'words.json'),words=fs.existsSync(wp)?JSON.parse(fs.readFileSync(wp,'utf8')):[];
 const out=path.join(folder,'frames');
 fs.rmSync(out,{recursive:true,force:true});fs.mkdirSync(out,{recursive:true});
-const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
+const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--enable-webgl','--ignore-gpu-blocklist','--use-gl=angle','--use-angle=swiftshader']});
 const page=await browser.newPage({viewport:{width:540,height:960},deviceScaleFactor:1});
 const episodeId=path.basename(folder);
 await page.goto(`http://127.0.0.1:5173/?episode=${episodeId}`,{waitUntil:'networkidle'});
