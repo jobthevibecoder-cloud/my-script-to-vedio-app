@@ -12,7 +12,7 @@ Open [EP001_Kaggle.ipynb](episodes/ep001/EP001_Kaggle.ipynb) in Kaggle and run i
 
 The final video is 1080×1920, H.264/AAC, 24 fps, and at least 60 seconds. The renderer uses software WebGL through Playwright/Chromium so it can run without a dedicated GPU.
 
-## Production rules
+## Visual direction\n\nSee [EP001 visual storyboard](episodes/ep001/storyboard.md) for the director's shot-by-shot picture plan, character blocking, screen geography, camera framing, and environment requirements. The storyboard is a visual production document only; it is never passed to text-to-speech.\n\n## Production rules
 
 - `narration.txt` contains only the words intended to be spoken. Never put production directions, camera instructions, voice rules, sound cues, or stage directions in it.
 - The voice file must match the exact narration text. The runner checks a SHA-256 source record and refreshes audio if the text changes.
